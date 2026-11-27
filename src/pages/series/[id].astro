@@ -332,6 +332,110 @@ const isAirbagRequired = event.entry.avalanche_airbag === '必須' || event.entr
               <span class="text-red-600 block mb-1">※全て必須とし、不備があった場合は滑走不可となります。</span>
               ※バックプロテクターはバックパック一体型ではない単体構造のものを着用してください。
             </p>
+
+            <!-- 装備要件セクションの直下（注意書きのすぐ下）に配置するイメージ -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              
+              <!-- ヘッダー部分 -->
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+                <div>
+                  <h3 class="text-base font-bold text-gray-900 tracking-wide">RECOMMENDED GEAR / 推奨装備モデル</h3>
+                  <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                    オフィシャルセーフティパートナーであるMAMMUT（マムート）の、大会規定に適合した推奨装備モデルです。装備選びの参考として各製品ページをご確認ください。
+                  </p>
+                </div>
+              </div>
+
+              <!-- フラットなリスト・グリッドレイアウト -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+
+                <!-- 1. ヘルメット (2030-00320) -->
+                <div class="flex flex-col text-center">
+                  <a href="https://www.mammut.jp/items/2030-00320" target="_blank" rel="noopener noreferrer" class="block aspect-square bg-gray-50 rounded mb-2 overflow-hidden hover:opacity-95 transition-opacity">
+                    <img src="/img/mammut/helmet.jpg" alt="ヘルメット Haute Route Helmet" class="w-full h-full object-cover">
+                  </a>
+                  <span class="text-[10px] font-semibold text-gray-400 uppercase">ヘルメット</span>
+                  <span class="text-xs font-bold text-gray-800 mt-0.5 line-clamp-1" title="Haute Route Helmet">Haute Route Helmet</span>
+                  <a href="https://www.mammut.jp/items/2030-00320" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-red-600 transition-colors mt-1.5">
+                    <span>製品ページ</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+
+                <!-- 2. ビーコン (2620-00380) -->
+                <div class="flex flex-col text-center">
+                  <a href="https://www.mammut.jp/items/2620-00380" target="_blank" rel="noopener noreferrer" class="block aspect-square bg-gray-50 rounded mb-2 overflow-hidden hover:opacity-95 transition-opacity">
+                    <img src="/img/mammut/beacon.jpg" alt="ビーコン Barryvox S2" class="w-full h-full object-cover">
+                  </a>
+                  <span class="text-[10px] font-semibold text-gray-400 uppercase">ビーコン</span>
+                  <span class="text-xs font-bold text-gray-800 mt-0.5 line-clamp-1" title="Barryvox S2">Barryvox S2</span>
+                  <a href="https://www.mammut.jp/items/2620-00380" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-red-600 transition-colors mt-1.5">
+                    <span>製品ページ</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+
+                <!-- 3. プローブ (2620-00440) -->
+                <div class="flex flex-col text-center">
+                  <a href="https://www.mammut.jp/items/2620-00440" target="_blank" rel="noopener noreferrer" class="block aspect-square bg-gray-50 rounded mb-2 overflow-hidden hover:opacity-95 transition-opacity">
+                    <img src="/img/mammut/probe.jpg" alt="プローブ Probe 240" class="w-full h-full object-cover">
+                  </a>
+                  <span class="text-[10px] font-semibold text-gray-400 uppercase">プローブ</span>
+                  <span class="text-xs font-bold text-gray-800 mt-0.5 line-clamp-1" title="Probe 240">Probe 240</span>
+                  <a href="https://www.mammut.jp/items/2620-00440" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-red-600 transition-colors mt-1.5">
+                    <span>製品ページ</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+
+                <!-- 4. ショベル (2620-00200) -->
+                <div class="flex flex-col text-center">
+                  <a href="https://www.mammut.jp/items/2620-00200" target="_blank" rel="noopener noreferrer" class="block aspect-square bg-gray-50 rounded mb-2 overflow-hidden hover:opacity-95 transition-opacity">
+                    <img src="/img/mammut/shovel.jpg" alt="ショベル Alugator Light" class="w-full h-full object-cover">
+                  </a>
+                  <span class="text-[10px] font-semibold text-gray-400 uppercase">ショベル</span>
+                  <span class="text-xs font-bold text-gray-800 mt-0.5 line-clamp-1" title="Alugator Light">Alugator Light</span>
+                  <a href="https://www.mammut.jp/items/2620-00200" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-red-600 transition-colors mt-1.5">
+                    <span>製品ページ</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+
+                <!-- 5. バックパック (2610-02260) -->
+                <div class="flex flex-col text-center">
+                  <a href="https://www.mammut.jp/items/2610-02260" target="_blank" rel="noopener noreferrer" class="block aspect-square bg-gray-50 rounded mb-2 overflow-hidden hover:opacity-95 transition-opacity">
+                    <img src="/img/mammut/backpack.jpg" alt="バックパック Nirvana 28" class="w-full h-full object-cover">
+                  </a>
+                  <span class="text-[10px] font-semibold text-gray-400 uppercase">バックパック</span>
+                  <span class="text-xs font-bold text-gray-800 mt-0.5 line-clamp-1" title="Nirvana 28">Nirvana 28</span>
+                  <a href="https://www.mammut.jp/items/2610-02260" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-red-600 transition-colors mt-1.5">
+                    <span>製品ページ</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+
+                <!-- 6. バックプロテクター (単体) (2810-00520o) -->
+                <div class="flex flex-col text-center">
+                  <a href="https://www.mammut.jp/items/2810-00520o" target="_blank" rel="noopener noreferrer" class="block aspect-square bg-gray-50 rounded mb-2 overflow-hidden hover:opacity-95 transition-opacity">
+                    <img src="/img/mammut/backprotector.jpg" alt="バックプロテクター Back Protector" class="w-full h-full object-cover">
+                  </a>
+                  <span class="text-[10px] font-semibold text-gray-400 uppercase">プロテクター</span>
+                  <span class="text-xs font-bold text-gray-800 mt-0.5 line-clamp-1" title="Back Protector">Back Protector</span>
+                  <a href="https://www.mammut.jp/items/2810-00520o" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-gray-600 hover:text-red-600 transition-colors mt-1.5">
+                    <span>製品ページ</span>
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+
+              </div>
+
+              <!-- 公平性を担保する注釈 -->
+              <p class="text-[11px] text-gray-500 mt-5 leading-relaxed">
+                ※上記は大会規定を満たす装備の一例（推奨モデル）です。安全基準および大会規定を満たしていれば、他メーカーの装備でもご出場いただけます。
+              </p>
+
+            </div>
+
           </div>
 
         </div>
