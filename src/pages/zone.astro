@@ -13,21 +13,10 @@ const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
 // ---------------------------------------------------------
 const courses = [
   {
-    id: "kamui-skilinks",
-    pref: "北海道",
-    city: "旭川市",
-    number: "01",
-    name: "カムイスキーリンクス",
-    course: "ディープパウダーコース",
-    slope: "800m / 32°",
-    image: "/img/zone/kamui.webp",
-    desc: "旭川の極上パウダーが楽しみながらオープンバーンとツリーランを同じ１本のランで楽しめる数少ないコース設計でFREERIDEが体感できる。"
-  },
-  {
     id: "oze-iwakura",
     pref: "群馬県",
-    city: "利根郡",
-    number: "04",
+    city: "片品村",
+    number: "01",
     name: "ホワイトワールド尾瀬岩鞍",
     course: "エキスパートコース（上部）",
     slope: "250m / 40°",
@@ -37,8 +26,8 @@ const courses = [
   {
     id: "k-hotaka",
     pref: "群馬県",
-    city: "利根郡",
-    number: "05",
+    city: "片品村",
+    number: "02",
     name: "オグナほたかスキー場",
     course: "トレーニングコース",
     slope: "400m / 30°",
@@ -46,10 +35,21 @@ const courses = [
     desc: "リフトからのアクセスが大変良く、体力を削られずに何度でも楽しめる。ZONE FWTの中では比較的滑りやすいので、ここからFREERIDEへの第一歩を踏み出そう。"
   },
   {
+    id: "kawaba-ski",
+    pref: "群馬県",
+    city: "川場村",
+    number: "03",
+    name: "川場スキー場",
+    course: "OFF THE PISTE（7エリア）",
+    slope: "300m〜700m / 36°",
+    image: "/img/zone/kawaba.webp",
+    desc: "川場スキー場の非圧雪エリア「OFF THE PISTE」は全７エリア。立ち木も少なく開けたエリアから深雪の木々がタイトなエリアまで、幅広い「非圧雪」をお楽しみいただけます。※当エリア入場には事前登録と、ココヘリの携帯を必須といたします。"
+  },
+  {
     id: "maiko-resort",
     pref: "新潟県",
     city: "南魚沼市",
-    number: "06",
+    number: "04",
     name: "舞子スノーリゾート",
     course: "チャンピオンコース",
     slope: "120m / 30°",
@@ -59,8 +59,8 @@ const courses = [
   {
     id: "yuzawa-nakazato",
     pref: "新潟県",
-    city: "南魚沼郡",
-    number: "07",
+    city: "湯沢町",
+    number: "05",
     name: "湯沢中里スノーリゾート",
     course: "チャレンジバーン",
     slope: "370m / 32°",
@@ -71,7 +71,7 @@ const courses = [
     id: "arai-resort",
     pref: "新潟県",
     city: "妙高市",
-    number: "08",
+    number: "06",
     name: "アライスノーリゾート",
     course: "マムシ",
     slope: "720m / 30°",
@@ -79,10 +79,54 @@ const courses = [
     desc: "FWT Qualifier 3*開催地をリフトで回せるという例のない環境。マップ上は小さなコースに見えるが、足を運ぶと想像以上に大きなフェイスが待っている。"
   },
   {
+    id: "muica-snow-resort",
+    pref: "新潟県",
+    city: "南魚沼市",
+    number: "07",
+    name: "ムイカスノーリゾート",
+    course: "イーグルコース",
+    slope: "641m / 33°",
+    image: "/img/zone/muica.webp",
+    desc: "ハイクアップで約10分上がり、ゲレンデ最上部へ。パウダーはもちろん、晴れた日は市街地を一望できる美しいロケーションを楽しめる。今シーズン1月30日～31日にFWT Qualifier 1*が開催される注目のエリア。"
+  },
+  {
+    id: "cupid",
+    pref: "新潟県",
+    city: "上越市",
+    number: "08",
+    name: "キューピットバレイ",
+    course: "ツリーランエリア",
+    slope: "1,000m / 30°",
+    image: "/img/zone/cupid.webp",
+    desc: "自然地形や立ち木を生かした非圧雪の上級者向けエリア。事前申請と腕章着用が必須の自己責任コースです。"
+  },
+  {
+    id: "awasuno",
+    pref: "富山県",
+    city: "富山市",
+    number: "09",
+    name: "あわすのスキー場",
+    course: "スノードルフィンコース",
+    slope: "730m / 32°",
+    image: "/img/zone/awasuno.webp",
+    desc: "天然のハーフパイプ、捻れ、メインリフトから見ることができる非圧雪ゲレンデ"
+  },
+  {
+    id: "fukuiizumi-ski",
+    pref: "福井県",
+    city: "大野市",
+    number: "10",
+    name: "福井和泉スキー場",
+    course: "パウダーエリア",
+    slope: "250m / 28°",
+    image: "/img/zone/fukuiizumi.webp",
+    desc: "ワイドな非圧雪コース。レベルに合わせたコース選択が可能！"
+  },
+  {
     id: "ryuoo",
     pref: "長野県",
-    city: "北志​賀",
-    number: "09",
+    city: "山ノ内町",
+    number: "11",
     name: "竜王スキーパーク",
     course: "木落しBowl a",
     slope: "1,410m / 23°",
@@ -92,8 +136,8 @@ const courses = [
   {
     id: "ontakeskijo",
     pref: "長野県",
-    city: "木曽郡",
-    number: "10",
+    city: "王滝村",
+    number: "12",
     name: "御嶽スキー場",
     course: "チャンピオンゲレンデ",
     slope: "1,500m / 30°",
@@ -101,10 +145,32 @@ const courses = [
     desc: "10年ぶりに復活した旧ゲレンデ、BCデビューを考える方におすすめ。現在はリフトが稼働していないが、バスで送迎してくれる高待遇でコンペティターの気分に。"
   },
   {
-    id: "takawashi",
+    id: "togakushi-ski",
+    pref: "長野県",
+    city: "長野市",
+    number: "13",
+    name: "戸隠スキー場",
+    course: "グランドコース",
+    slope: "950m / 28°",
+    image: "/img/zone/togakushi.webp",
+    desc: "土日のみ開放の中社ゲレンデの完全非圧雪コース。起伏あるコースレイアウトで練習に最適。（営業日以外のコースへの進入は禁止となっております。）"
+  },
+  {
+    id: "happo-one",
+    pref: "長野県",
+    city: "白馬村",
+    number: "14",
+    name: "白馬八方尾根スキー場",
+    course: "おむすびコース",
+    slope: "500m / 33°",
+    image: "/img/zone/happo.webp",
+    desc: "上部非圧雪の急斜面、下部ツリーランエリア"
+  },
+  {
+    id: "takasu",
     pref: "岐阜県",
     city: "郡上市",
-    number: "11",
+    number: "15",
     name: "高鷲スノーパーク",
     course: "チャンピオンコース",
     slope: "2,250m / 40°",
@@ -114,8 +180,8 @@ const courses = [
   {
     id: "hachi-hachikita",
     pref: "兵庫県",
-    city: "美方郡",
-    number: "12",
+    city: "香味町",
+    number: "16",
     name: "ハチ・ハチ北スキー場",
     course: "FWT ZONE NATURE",
     slope: "300m / 35°",
@@ -125,8 +191,8 @@ const courses = [
   {
     id: "osorakan",
     pref: "広島県",
-    city: "山県郡",
-    number: "13",
+    city: "安芸太田町",
+    number: "17",
     name: "恐羅漢スノーパーク",
     course: "砥石郷コース",
     slope: "600m / 38°",
@@ -172,12 +238,12 @@ const schema = [
   type="website"
   schema={schema}
 >
-  <!-- ヒーローセクション（LCP最適化） -->
+  <!-- ヒーロー：ランキング・シリーズページと共通のビジュアル設計 -->
   <header class="relative w-full h-[280px] sm:h-[320px] md:h-[400px] overflow-hidden flex items-center justify-center text-center px-4">
     <div class="absolute inset-0">
       <img
         src={ogImage}
-        alt="雪山のパウダーランやツリーランを楽しむフリーライドの魅力"
+        alt="雪山の自然地形を滑走するフリーライダー"
         class="w-full h-full object-cover scale-105 transform-gpu"
         loading="eager"
         decoding="async"
@@ -187,21 +253,24 @@ const schema = [
       />
       <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-slate-950/90" aria-hidden="true"></div>
     </div>
-    
+
     <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
       <span class="inline-block text-xs sm:text-sm font-black tracking-widest text-red-500 uppercase mb-3 px-3 py-1 bg-black/60 border border-red-500/30 rounded-full backdrop-blur-sm">
-        Zone & Experience
+        Zone &amp; Experience
       </span>
       <h1 class="font-extreme text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter uppercase m-0 leading-none drop-shadow-2xl">
         ZONE FWT
       </h1>
       <p class="mt-3 text-sm sm:text-base md:text-lg font-bold text-slate-200 tracking-wider">
-        全国の公認フリーライドコース
+        FWT JAPAN公認のフリーライド体験コース
+      </p>
+      <p class="mt-2 max-w-2xl text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed">
+        全国の対象スキー場で、自然地形を生かした自由なラインを楽しもう。
       </p>
     </div>
   </header>
 
-  <!-- パンくずリストナビゲーション -->
+  <!-- パンくずリスト：サイト共通のナビゲーション -->
   <nav aria-label="パンくずリスト" class="border-b border-slate-200 bg-slate-50/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 py-3">
       <ol class="flex items-center space-x-2 text-xs sm:text-sm text-slate-600">
@@ -221,126 +290,387 @@ const schema = [
     </div>
   </nav>
 
-  <!-- イントロダクションセクション -->
-  <section aria-labelledby="heading-intro" class="relative bg-slate-50 py-16 md:py-24 lg:py-32 overflow-hidden border-b border-slate-200">
-    <!-- 背景のタイポグラフィ装飾 -->
-    <div class="absolute top-1/2 left-0 -translate-y-1/2 whitespace-nowrap pointer-events-none opacity-[0.03] select-none" aria-hidden="true">
-      <span class="font-extreme text-[40vw] font-black text-slate-900 leading-none">ZONE</span>
+  <!-- INTRODUCTION：ZONE FWTのコンセプト -->
+  <section aria-labelledby="heading-intro" class="relative bg-slate-50 py-14 sm:py-16 md:py-24 overflow-hidden border-b border-slate-200">
+    <div class="absolute top-1/2 left-0 -translate-y-1/2 whitespace-nowrap pointer-events-none opacity-[0.025] select-none" aria-hidden="true">
+      <span class="font-extreme text-[38vw] font-black text-slate-900 leading-none">ZONE</span>
     </div>
-    
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 relative z-10">
-      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-        
-        <div class="w-full lg:w-5/12 order-2 lg:order-1">
-          <span class="font-mono text-[10px] md:text-xs text-red-600 font-bold tracking-[0.4em] uppercase block mb-4">Introduction</span>
-          <h2 id="heading-intro" class="font-extreme text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase leading-none mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-14 items-center">
+        <div class="lg:col-span-5 order-2 lg:order-1">
+          <span class="font-mono text-[10px] md:text-xs text-red-600 font-bold tracking-[0.3em] uppercase block mb-4">
+            01 / Introduction
+          </span>
+          <h2 id="heading-intro" class="font-extreme text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase leading-[0.98] mb-6">
             どう攻める？
           </h2>
-          <div class="w-12 h-1.5 bg-slate-900 mb-8" aria-hidden="true"></div>
-          <p class="text-slate-600 font-medium text-sm sm:text-base md:text-lg leading-relaxed mb-5">
-            ZONE FWT はフリーライドコンペティション最高峰のFWTがセレクトしたスキー場コース。過去大会を開催した斜面や大会開催基準をクリアした斜面を選定しています。
+          <div class="w-12 h-1.5 bg-red-600 mb-7" aria-hidden="true"></div>
+          <p class="text-slate-700 font-medium text-sm sm:text-base leading-[1.9] mb-4">
+            ZONE FWTは、フリーライドコンペティション最高峰のFWTがセレクトしたスキー場コース。過去大会を開催した斜面や、大会開催基準をクリアした斜面を選定しています。
           </p>
-          <p class="text-slate-600 font-medium text-sm sm:text-base md:text-lg leading-relaxed m-0">
-            全国各地に点在するZONE FWTを滑り込み、自然地形を滑るフリーライディングを体感しよう！
+          <p class="text-slate-600 font-medium text-sm sm:text-base leading-[1.9] m-0">
+            全国各地に点在するZONE FWTを滑り込み、自然地形を滑るフリーライディングを体感しよう。
           </p>
+          <div class="mt-8 pt-5 border-t border-slate-300 flex items-center gap-3">
+            <span class="w-8 h-px bg-red-600" aria-hidden="true"></span>
+            <span class="font-mono text-[10px] sm:text-xs font-bold tracking-[0.18em] text-slate-500 uppercase">
+              Find your line. Ride your zone.
+            </span>
+          </div>
         </div>
 
-        <div class="w-full lg:w-7/12 order-1 lg:order-2">
-          <figure class="relative shadow-2xl overflow-hidden rounded-sm group m-0 bg-slate-200">
-            <img 
-              src="/img/zone/kv.webp" 
-              alt="ZONE FWT公認コースでのフリーライドイメージ" 
-              class="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-1000 ease-out"
+        <div class="lg:col-span-7 order-1 lg:order-2">
+          <figure class="relative overflow-hidden group m-0 bg-slate-200 shadow-xl">
+            <img
+              src="/img/zone/kv.webp"
+              alt="ZONE FWT公認コースでのフリーライドイメージ"
+              class="w-full aspect-[4/3] sm:aspect-[16/10] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               loading="lazy"
               decoding="async"
               width="1200"
               height="800"
-            >
-            <div class="absolute bottom-0 left-0 w-full h-1.5 bg-red-600 opacity-90" aria-hidden="true"></div>
+            />
+            <div class="absolute inset-x-0 bottom-0 h-1.5 bg-red-600" aria-hidden="true"></div>
+            <span class="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 font-mono text-[10px] sm:text-xs font-bold tracking-[0.2em] text-white uppercase drop-shadow">
+              Official Freeride Zones
+            </span>
           </figure>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- コース一覧セクション -->
-  <main class="py-20 md:py-28 bg-white">
+  <!-- COURSE ARCHIVE：ZONE FWT対象コース一覧 -->
+  <main class="relative bg-white pt-14 sm:pt-16 md:pt-24 pb-24 md:pb-28 overflow-hidden border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-16">
-      
-      <!-- セクション見出し -->
-      <header class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 md:gap-6 border-b-2 border-slate-900 pb-6">
-        <h2 class="font-extreme text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase m-0 leading-none">
-          #Dropin
-        </h2>
-        <span class="font-mono text-[10px] sm:text-xs md:text-sm text-red-600 font-bold tracking-[0.3em] uppercase sm:text-right">
-          The Selection
-        </span>
-      </header>
+      <section aria-labelledby="course-list-heading">
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-slate-900 pb-5 mb-8 md:mb-10 gap-3">
+          <div>
+            <span class="block font-mono text-[10px] sm:text-xs font-bold tracking-[0.25em] text-red-600 uppercase mb-2">
+              03 / The Selection
+            </span>
+            <h2 id="course-list-heading" class="font-extreme text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tighter uppercase m-0 leading-none">
+              #DROPIN
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-slate-500 m-0 sm:text-right">
+            {courses.length} OFFICIAL ZONES
+          </p>
+        </header>
 
-      <!-- 注意事項 -->
-      <section aria-label="注意事項" class="bg-slate-50 border border-slate-200 p-8 md:p-12 text-left mb-16 md:mb-24 rounded-sm">
-        <div class="flex items-center gap-3 sm:gap-4 mb-5">
-          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-red-600 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
-          </svg>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-widest m-0">Precautions</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 lg:gap-x-8 gap-y-14 lg:gap-y-20 mb-14 md:mb-20">
+          {courses.map((c, index) => (
+            <article id={c.id} class="group flex flex-col min-w-0">
+              <figure class="relative aspect-[16/10] overflow-hidden mb-5 bg-slate-100 m-0">
+                <img
+                  src={c.image}
+                  alt={`${c.name} ${c.course}`}
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  width="640"
+                  height="400"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent opacity-70" aria-hidden="true"></div>
+                <div class="absolute top-3 left-3 bg-slate-900 text-white font-mono text-[10px] px-2.5 py-1 tracking-widest uppercase">
+                  {c.pref} <span class="text-red-400">//</span> {c.number}
+                </div>
+                <span class="absolute bottom-3 right-4 font-mono text-3xl sm:text-4xl font-black text-white/85 drop-shadow-lg" aria-hidden="true">
+                  {c.number}
+                </span>
+              </figure>
+
+              <header class="mb-4">
+                <div class="flex items-center gap-2 text-[10px] font-bold text-red-600 uppercase tracking-widest mb-2">
+                  <span>{c.pref}</span>
+                  <span class="text-slate-300" aria-hidden="true">/</span>
+                  <span class="text-slate-500">{c.city}</span>
+                </div>
+                <h3 class="font-extreme text-xl sm:text-2xl font-black text-slate-900 tracking-tight group-hover:text-red-600 transition-colors leading-tight m-0">
+                  {c.name}
+                </h3>
+              </header>
+
+              <div class="border-y border-slate-200 py-3.5 mb-4 grid grid-cols-2 gap-3">
+                <div class="min-w-0">
+                  <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1 tracking-wider">Course</span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-700 leading-snug">{c.course}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1 tracking-wider">Length / Steepness</span>
+                  <span class="text-xs sm:text-sm font-mono font-bold text-slate-700">{c.slope}</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-slate-500 leading-[1.8] font-medium m-0">
+                {c.desc}
+              </p>
+              {index === 2 && (
+                <div
+                  data-zone-modal-trigger
+                  class="h-px w-full"
+                  aria-hidden="true"
+                ></div>
+              )}
+            </article>
+          ))}
         </div>
-        <p class="text-slate-600 leading-relaxed text-sm md:text-base m-0 font-medium">
-          ZONE FWTを滑走される際は、必ず該当コースのオープン状況を確認した上で、各スキー場が提示する注意事項や「安全ルール（立ち入り禁止区域等）」を遵守しご利用ください。自然の地形を滑走する行為には常に危険が伴います。装備の点検と体調管理を万全にし、自身のスキルに合ったラインを選択してください。
-        </p>
-      </section>
 
-      <!-- コース一覧（カード風の枠を排除し、余白とタイポグラフィによるエディトリアルなグリッド） -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 lg:gap-y-24">
-        {courses.map((c) => (
-          <article id={c.id} class="group flex flex-col">
-            <!-- 画像とバッジ（ストイックな直角デザイン） -->
-            <figure class="relative aspect-[16/10] overflow-hidden mb-6 bg-slate-100 m-0">
-              <img 
-                src={c.image} 
-                alt={`${c.name} ${c.course}`} 
-                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                loading="lazy"
-                decoding="async"
-                width="640"
-                height="400"
-              >
-              <!-- バッジ: 角丸なし・黒背景でエッジを効かせる -->
-              <div class="absolute top-4 left-4 bg-slate-900 text-white font-mono text-[9px] px-3 py-1 uppercase tracking-widest">
-                {c.pref} // {c.number}
-              </div>
-            </figure>
-            
-            <header class="mb-5">
-              <div class="flex items-center gap-2 text-[10px] font-bold text-red-600 uppercase tracking-widest mb-1.5">
-                <span>{c.pref}</span> <span class="text-slate-300" aria-hidden="true">|</span> <span>{c.city}</span>
-              </div>
-              <h3 class="text-2xl md:text-[26px] font-black text-slate-900 uppercase tracking-tight group-hover:text-red-600 transition-colors leading-none m-0">
-                {c.name}
-              </h3>
-            </header>
-            
-            <!-- コース＆スロープ情報（罫線による整理） -->
-            <div class="border-y border-slate-200 py-3.5 mb-5 grid grid-cols-2 gap-4">
-              <div>
-                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1 tracking-wider">Course</span>
-                <span class="text-xs sm:text-sm font-bold text-slate-700">{c.course}</span>
-              </div>
-              <div>
-                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1 tracking-wider">Slope</span>
-                <span class="text-xs sm:text-sm font-mono font-bold text-slate-700">{c.slope}</span>
-              </div>
+        <section aria-label="注意事項" class="bg-slate-50 border border-slate-200 p-6 sm:p-8 md:p-10 mb-6 md:mb-10">
+          <div class="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 md:gap-6 items-start">
+            <div class="flex items-center gap-3 md:block">
+              <svg class="w-7 h-7 md:w-9 md:h-9 text-red-600 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+              </svg>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 uppercase tracking-widest m-0">Precautions</h3>
             </div>
-            
-            <!-- リード文 -->
-            <p class="text-sm text-slate-500 leading-relaxed font-medium m-0 mt-auto">
-              {c.desc}
+            <p class="text-slate-600 leading-[1.85] text-sm m-0 font-medium">
+              ZONE FWTを滑走される際は、必ず該当コースのオープン状況を確認した上で、各スキー場が提示する注意事項や安全ルール（立ち入り禁止区域等）を遵守してください。自然の地形を滑走する行為には常に危険が伴います。装備の点検と体調管理を万全にし、自身のスキルに合ったラインを選択してください。
             </p>
-          </article>
-        ))}
-      </div>
+          </div>
+        </section>
 
+      </section>
     </div>
   </main>
+
+  <!-- Earth Hopper benefit: ライトテーマ化・サービス概要明記・「あとで見る」廃止 -->
+  <div
+    id="eh-benefit-modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 p-4 sm:p-6 backdrop-blur-[2px]"
+    data-eh-modal
+    aria-hidden="true"
+  >
+    <section
+      class="relative w-full max-w-md max-h-[85dvh] overflow-y-auto bg-white text-slate-900 shadow-2xl border-t-4 border-red-600"
+      data-eh-dialog
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="eh-modal-title"
+      aria-describedby="eh-modal-description"
+      tabindex="-1"
+    >
+      <button
+        type="button"
+        class="absolute right-3 top-3 sm:right-4 sm:top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors"
+        data-eh-close
+        aria-label="閉じる"
+      >
+        <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/>
+        </svg>
+      </button>
+
+      <div class="p-5 sm:p-7">
+        <!-- ロゴ領域：白背景上で黒ロゴ（eh.webp）の視認性を最大化 -->
+        <div class="mb-4 flex items-center gap-3 pr-8">
+          <img
+            src="/img/logo/eh.webp"
+            alt="アースホッパー"
+            class="h-7 sm:h-8 w-auto max-w-[140px] object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="h-5 w-px bg-slate-200" aria-hidden="true"></span>
+          <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-red-600 uppercase">
+            Ride Support
+          </span>
+        </div>
+
+        <h2 id="eh-modal-title" class="mb-2 text-xl sm:text-2xl font-black leading-snug tracking-tight text-slate-900">
+          ZONE FWTを滑る方へ。
+        </h2>
+        <p id="eh-modal-description" class="mb-4 text-xs sm:text-sm leading-relaxed text-slate-600 font-medium">
+          アースホッパーは、全国約50のスキー場と提携し、リフト券をLINEで手軽に購入・発券できるサービスです。ZONE FWT対象施設に限らず全国の提携ゲレンデで使えます。
+        </p>
+
+        <!-- 特典・コード領域：コンパクトに整理してスマホでの縦幅を圧縮 -->
+        <div class="mb-5 border border-slate-200 bg-slate-50 p-3.5 sm:p-4">
+          <div class="flex items-baseline justify-between gap-2 pb-3 border-b border-slate-200">
+            <div>
+              <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-slate-500 uppercase">
+                Welcome Benefit
+              </span>
+              <span class="mt-0.5 block text-2xl sm:text-3xl font-black tracking-tight text-slate-900 leading-none">
+                500<span class="ml-1 text-sm sm:text-base font-bold">マイル進呈</span>
+              </span>
+            </div>
+            <span class="text-[11px] sm:text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5">
+              リフト券500円割引相当
+            </span>
+          </div>
+
+          <div class="pt-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-slate-500 uppercase">
+                  Benefit Code
+                </span>
+                <span class="font-mono text-xl sm:text-2xl font-black tracking-[0.1em] text-slate-900">
+                  ZONEFWT
+                </span>
+              </div>
+              <button
+                type="button"
+                class="shrink-0 border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors"
+                data-copy-code
+              >コードをコピー</button>
+            </div>
+            <p class="mt-1.5 mb-0 text-[11px] leading-normal text-slate-500" data-copy-status aria-live="polite">
+              LINE友だち追加後、マイページで特典コードを入力してください。
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://lin.ee/OFZOGy2"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-eh-line-link="modal"
+          class="inline-flex w-full items-center justify-center gap-2 bg-red-600 px-4 py-3.5 text-sm font-black text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+        >
+          LINE公式アカウントを友だち追加
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky CTA（PC・スマホ共通：1要素でレスポンシブ制御し二重表示を防止） -->
+  <div
+    class="fixed inset-x-0 bottom-0 z-[80] border-t border-slate-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.12)] backdrop-blur transition-opacity duration-200 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[min(22rem,calc(100vw-3rem))] sm:border sm:pb-3 sm:shadow-2xl"
+    data-eh-sticky
+    role="region"
+    aria-label="アースホッパー500マイル特典"
+  >
+    <div class="mx-auto flex max-w-xl items-center gap-3 sm:max-w-none">
+      <div class="min-w-0 flex-1">
+        <p class="m-0 text-xs font-black text-slate-900">
+          500マイル特典<span class="hidden sm:inline">を獲得</span>
+        </p>
+        <p class="mt-0.5 sm:mt-1 mb-0 text-[10px] text-slate-500">コード：ZONEFWT</p>
+      </div>
+      <a
+        href="https://lin.ee/OFZOGy2"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-eh-line-link="sticky"
+        class="shrink-0 bg-red-600 px-4 py-3 text-xs font-black text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:px-3"
+      >アースホッパーLINE公式 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.querySelector('[data-eh-modal]');
+    const dialog = modal?.querySelector('[data-eh-dialog]');
+    const stickyCta = document.querySelector('[data-eh-sticky]');
+    const trigger = document.querySelector('[data-zone-modal-trigger]');
+    const sessionKey = 'zoneFwtBenefitModalSeen';
+    const lineClickKey = 'zoneFwtBenefitLineClicked';
+
+    const track = (eventName, params = {}) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: eventName, ...params });
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    };
+
+    // スティッキーフッターの表示・非表示を一元管理（モーダル表示中またはLINEクリック済みの場合は隠す）
+    const syncStickyVisibility = () => {
+      const isModalOpen = modal && !modal.classList.contains('hidden');
+      const isLineClicked = sessionStorage.getItem(lineClickKey) === '1';
+      const shouldHide = isModalOpen || isLineClicked;
+
+      if (stickyCta) {
+        stickyCta.classList.toggle('!hidden', shouldHide);
+      }
+    };
+
+    const openModal = () => {
+      if (!modal || !dialog || sessionStorage.getItem(sessionKey)) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.dataset.zoneModalOpen = 'true';
+      document.body.style.overflow = 'hidden';
+      syncStickyVisibility();
+      dialog.focus();
+      track('eh_modal_view');
+    };
+
+    const closeModal = () => {
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      delete document.body.dataset.zoneModalOpen;
+      sessionStorage.setItem(sessionKey, '1');
+      syncStickyVisibility();
+      track('eh_modal_close');
+    };
+
+    // 初期表示時の状態同期（同一セッション内で既にLINEクリック済みの場合は最初から隠す）
+    syncStickyVisibility();
+
+    if (modal && trigger && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          openModal();
+        }
+      }, { root: null, threshold: 0.1 });
+      observer.observe(trigger);
+    } else if (modal && trigger) {
+      // Fallback for older browsers: trigger when the third course sentinel is reached.
+      const checkTrigger = () => {
+        if (trigger.getBoundingClientRect().top < window.innerHeight) {
+          window.removeEventListener('scroll', checkTrigger);
+          openModal();
+        }
+      };
+      window.addEventListener('scroll', checkTrigger, { passive: true });
+      checkTrigger();
+    }
+
+    modal?.querySelectorAll('[data-eh-close]').forEach((button) => {
+      button.addEventListener('click', () => closeModal());
+    });
+
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeModal();
+    });
+
+    document.querySelectorAll('[data-eh-line-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const source = link.getAttribute('data-eh-line-link') || 'unknown';
+        track(source === 'modal' ? 'eh_line_click' : 'eh_sticky_click', { source });
+        sessionStorage.setItem(lineClickKey, '1');
+        if (source === 'modal') {
+          closeModal();
+        } else {
+          syncStickyVisibility();
+        }
+      });
+    });
+
+    const copyButton = document.querySelector('[data-copy-code]');
+    copyButton?.addEventListener('click', async () => {
+      const status = document.querySelector('[data-copy-status]');
+      try {
+        await navigator.clipboard.writeText('ZONEFWT');
+        if (status) status.textContent = '特典コードをコピーしました。マイページで入力してください。';
+      } catch (error) {
+        if (status) status.textContent = '特典コード：ZONEFWT';
+      }
+    });
+  </script>
 </Layout>
