@@ -8,15 +8,40 @@ const ogImage = "/img/zone/hero.webp";
 const siteUrl = Astro.site?.toString() ?? "https://freerideworldtour.jp";
 const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
 
+interface Course {
+  id: string;
+  pref: string;
+  city: string;
+  number: string;
+  name: string;
+  course: string;
+  slope: string;
+  image: string;
+  desc: string;
+  earthHopperUrl?: string;
+}
+
 // ---------------------------------------------------------
 // ZONE FWT コースデータ（HTMLのベタ書きを排除し保守性を向上）
+// ※ earthHopperUrl は将来的な施設別購入画面への直接遷移URL設定用（現在は共通導線に集約）
 // ---------------------------------------------------------
-const courses = [
+const courses: Course[] = [
+  {
+    id: "aizu-kogen-nango",
+    pref: "福島県",
+    city: "南会津町",
+    number: "01",
+    name: "会津高原南郷スキー場",
+    course: "日向Aコース",
+    slope: "700m / 35°",
+    image: "/img/zone/nango.webp",
+    desc: "未圧雪のディープなパウダーがお楽しみいただけます。"
+  },
   {
     id: "oze-iwakura",
     pref: "群馬県",
     city: "片品村",
-    number: "01",
+    number: "02",
     name: "ホワイトワールド尾瀬岩鞍",
     course: "エキスパートコース（上部）",
     slope: "250m / 40°",
@@ -27,7 +52,7 @@ const courses = [
     id: "k-hotaka",
     pref: "群馬県",
     city: "片品村",
-    number: "02",
+    number: "03",
     name: "オグナほたかスキー場",
     course: "トレーニングコース",
     slope: "400m / 30°",
@@ -38,7 +63,7 @@ const courses = [
     id: "kawaba-ski",
     pref: "群馬県",
     city: "川場村",
-    number: "03",
+    number: "04",
     name: "川場スキー場",
     course: "OFF THE PISTE（7エリア）",
     slope: "300m〜700m / 36°",
@@ -49,7 +74,7 @@ const courses = [
     id: "maiko-resort",
     pref: "新潟県",
     city: "南魚沼市",
-    number: "04",
+    number: "05",
     name: "舞子スノーリゾート",
     course: "チャンピオンコース",
     slope: "120m / 30°",
@@ -60,7 +85,7 @@ const courses = [
     id: "yuzawa-nakazato",
     pref: "新潟県",
     city: "湯沢町",
-    number: "05",
+    number: "06",
     name: "湯沢中里スノーリゾート",
     course: "チャレンジバーン",
     slope: "370m / 32°",
@@ -71,7 +96,7 @@ const courses = [
     id: "arai-resort",
     pref: "新潟県",
     city: "妙高市",
-    number: "06",
+    number: "07",
     name: "アライスノーリゾート",
     course: "マムシ",
     slope: "720m / 30°",
@@ -82,7 +107,7 @@ const courses = [
     id: "muica-snow-resort",
     pref: "新潟県",
     city: "南魚沼市",
-    number: "07",
+    number: "08",
     name: "ムイカスノーリゾート",
     course: "イーグルコース",
     slope: "641m / 33°",
@@ -93,7 +118,7 @@ const courses = [
     id: "cupid",
     pref: "新潟県",
     city: "上越市",
-    number: "08",
+    number: "09",
     name: "キューピットバレイ",
     course: "ツリーランエリア",
     slope: "1,000m / 30°",
@@ -104,7 +129,7 @@ const courses = [
     id: "awasuno",
     pref: "富山県",
     city: "富山市",
-    number: "09",
+    number: "10",
     name: "あわすのスキー場",
     course: "スノードルフィンコース",
     slope: "730m / 32°",
@@ -115,7 +140,7 @@ const courses = [
     id: "fukuiizumi-ski",
     pref: "福井県",
     city: "大野市",
-    number: "10",
+    number: "11",
     name: "福井和泉スキー場",
     course: "パウダーエリア",
     slope: "250m / 28°",
@@ -126,7 +151,7 @@ const courses = [
     id: "ryuoo",
     pref: "長野県",
     city: "山ノ内町",
-    number: "11",
+    number: "12",
     name: "竜王スキーパーク",
     course: "木落しBowl a",
     slope: "1,410m / 23°",
@@ -137,7 +162,7 @@ const courses = [
     id: "ontakeskijo",
     pref: "長野県",
     city: "王滝村",
-    number: "12",
+    number: "13",
     name: "御嶽スキー場",
     course: "チャンピオンゲレンデ",
     slope: "1,500m / 30°",
@@ -148,7 +173,7 @@ const courses = [
     id: "togakushi-ski",
     pref: "長野県",
     city: "長野市",
-    number: "13",
+    number: "14",
     name: "戸隠スキー場",
     course: "グランドコース",
     slope: "950m / 28°",
@@ -159,7 +184,7 @@ const courses = [
     id: "happo-one",
     pref: "長野県",
     city: "白馬村",
-    number: "14",
+    number: "15",
     name: "白馬八方尾根スキー場",
     course: "おむすびコース",
     slope: "500m / 33°",
@@ -170,7 +195,7 @@ const courses = [
     id: "takasu",
     pref: "岐阜県",
     city: "郡上市",
-    number: "15",
+    number: "16",
     name: "高鷲スノーパーク",
     course: "チャンピオンコース",
     slope: "2,250m / 40°",
@@ -181,7 +206,7 @@ const courses = [
     id: "hachi-hachikita",
     pref: "兵庫県",
     city: "香味町",
-    number: "16",
+    number: "17",
     name: "ハチ・ハチ北スキー場",
     course: "FWT ZONE NATURE",
     slope: "300m / 35°",
@@ -192,7 +217,7 @@ const courses = [
     id: "osorakan",
     pref: "広島県",
     city: "安芸太田町",
-    number: "17",
+    number: "18",
     name: "恐羅漢スノーパーク",
     course: "砥石郷コース",
     slope: "600m / 38°",
@@ -345,7 +370,7 @@ const schema = [
   <main class="relative bg-white pt-14 sm:pt-16 md:pt-24 pb-24 md:pb-28 overflow-hidden border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-16">
       <section aria-labelledby="course-list-heading">
-        <header class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-slate-900 pb-5 mb-8 md:mb-10 gap-3">
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-slate-900 pb-5 mb-6 md:mb-8 gap-3">
           <div>
             <span class="block font-mono text-[10px] sm:text-xs font-bold tracking-[0.25em] text-red-600 uppercase mb-2">
               03 / The Selection
@@ -359,8 +384,52 @@ const schema = [
           </p>
         </header>
 
+        <!-- リフト券導線（冒頭） -->
+        <aside
+          aria-labelledby="eh-inline-heading"
+          data-eh-inline-card
+          class="bg-slate-50 border border-slate-200 p-4 sm:px-6 sm:py-5 mb-9 md:mb-12"
+        >
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
+            <div class="min-w-0">
+              <div class="mb-2">
+                <img
+                  src="/img/logo/eh.webp"
+                  alt="アースホッパー（Earth Hopper）"
+                  class="h-5 sm:h-6 w-auto max-w-[130px] object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <h3 id="eh-inline-heading" class="text-[15px] sm:text-lg font-black text-slate-900 tracking-tight m-0 leading-snug">
+                ZONE FWTのリフト券、LINEでスマートに。
+              </h3>
+
+              <p class="mt-1 mb-0 text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed">
+                登録不要・毎回<span class="font-bold text-slate-900">20%還元</span>・初回<span class="font-bold text-slate-900">500円OFF</span>
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <a
+                href="https://lin.ee/OFZOGy2"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-eh-line-link="inline"
+                class="inline-flex w-full md:w-auto items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b34c] px-5 py-3 md:py-2.5 text-xs sm:text-sm font-bold text-white tracking-wide shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-2 rounded-sm"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.094 1.006 4.002 2.656 5.424-.175 1.385-.745 2.752-1.456 3.68-.222.29-.017.716.345.673 1.842-.22 3.748-.915 4.976-1.577 1.113.26 2.283.4 3.479.4 5.523 0 10-3.582 10-8s-4.477-8-10-8Z" />
+                </svg>
+                <span>LINEでZONEへDrop In</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 lg:gap-x-8 gap-y-14 lg:gap-y-20 mb-14 md:mb-20">
-          {courses.map((c, index) => (
+          {courses.map((c) => (
             <article id={c.id} class="group flex flex-col min-w-0">
               <figure class="relative aspect-[16/10] overflow-hidden mb-5 bg-slate-100 m-0">
                 <img
@@ -406,16 +475,71 @@ const schema = [
               <p class="text-sm text-slate-500 leading-[1.8] font-medium m-0">
                 {c.desc}
               </p>
-              {index === 2 && (
-                <div
-                  data-zone-modal-trigger
-                  class="h-px w-full"
-                  aria-hidden="true"
-                ></div>
+
+              {c.earthHopperUrl && (
+                <div class="mt-3 pt-2.5 border-t border-slate-100">
+                  <a
+                    href={c.earthHopperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-eh-facility-link={c.id}
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded"
+                  >
+                    <svg class="h-3.5 w-3.5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4V9Z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7v10" stroke-dasharray="2 2" />
+                    </svg>
+                    <span>リフト券を購入する（Earth Hopper）</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               )}
             </article>
           ))}
         </div>
+
+        <!-- リフト券導線（一覧末尾） -->
+        <aside
+          aria-labelledby="eh-bottom-heading"
+          class="bg-slate-50 border border-slate-200 p-4 sm:px-6 sm:py-5 mb-8 md:mb-12"
+        >
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
+            <div class="min-w-0">
+              <div class="mb-2">
+                <img
+                  src="/img/logo/eh.webp"
+                  alt="アースホッパー（Earth Hopper）"
+                  class="h-5 sm:h-6 w-auto max-w-[130px] object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <h3 id="eh-bottom-heading" class="text-[15px] sm:text-lg font-black text-slate-900 tracking-tight m-0 leading-snug">
+                ZONE FWTのリフト券、LINEでスマートに。
+              </h3>
+
+              <p class="mt-1 mb-0 text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed">
+                登録不要・毎回<span class="font-bold text-slate-900">20%還元</span>・初回<span class="font-bold text-slate-900">500円OFF</span>
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <a
+                href="https://lin.ee/OFZOGy2"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-eh-line-link="bottom"
+                class="inline-flex w-full md:w-auto items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b34c] px-5 py-3 md:py-2.5 text-xs sm:text-sm font-bold text-white tracking-wide shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-2 rounded-sm"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.094 1.006 4.002 2.656 5.424-.175 1.385-.745 2.752-1.456 3.68-.222.29-.017.716.345.673 1.842-.22 3.748-.915 4.976-1.577 1.113.26 2.283.4 3.479.4 5.523 0 10-3.582 10-8s-4.477-8-10-8Z" />
+                </svg>
+                <span>LINEでZONEへDrop In</span>
+              </a>
+            </div>
+          </div>
+        </aside>
 
         <section aria-label="注意事項" class="bg-slate-50 border border-slate-200 p-6 sm:p-8 md:p-10 mb-6 md:mb-10">
           <div class="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 md:gap-6 items-start">
@@ -435,242 +559,199 @@ const schema = [
     </div>
   </main>
 
-  <!-- Earth Hopper benefit: ライトテーマ化・サービス概要明記・「あとで見る」廃止 -->
+  <!-- 固定CTA -->
   <div
-    id="eh-benefit-modal"
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/65 p-4 sm:p-6 backdrop-blur-[2px]"
-    data-eh-modal
-    aria-hidden="true"
+    class="hidden fixed inset-x-0 bottom-0 z-[80] border-t border-slate-200 bg-white/95 px-3.5 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(15,23,42,0.08)] backdrop-blur sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[min(23rem,calc(100vw-3rem))] sm:border sm:p-3.5 sm:shadow-xl"
+    data-eh-sticky
+    role="region"
+    aria-label="ZONE FWTのリフト券案内"
   >
-    <section
-      class="relative w-full max-w-md max-h-[85dvh] overflow-y-auto bg-white text-slate-900 shadow-2xl border-t-4 border-red-600"
-      data-eh-dialog
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="eh-modal-title"
-      aria-describedby="eh-modal-description"
-      tabindex="-1"
-    >
-      <button
-        type="button"
-        class="absolute right-3 top-3 sm:right-4 sm:top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors"
-        data-eh-close
-        aria-label="閉じる"
-      >
-        <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/>
-        </svg>
-      </button>
-
-      <div class="p-5 sm:p-7">
-        <!-- ロゴ領域：白背景上で黒ロゴ（eh.webp）の視認性を最大化 -->
-        <div class="mb-4 flex items-center gap-3 pr-8">
-          <img
-            src="/img/logo/eh.webp"
-            alt="アースホッパー"
-            class="h-7 sm:h-8 w-auto max-w-[140px] object-contain"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="h-5 w-px bg-slate-200" aria-hidden="true"></span>
-          <span class="font-mono text-[10px] font-bold tracking-[0.18em] text-red-600 uppercase">
-            Ride Support
-          </span>
-        </div>
-
-        <h2 id="eh-modal-title" class="mb-2 text-xl sm:text-2xl font-black leading-snug tracking-tight text-slate-900">
-          ZONE FWTを滑る方へ。
-        </h2>
-        <p id="eh-modal-description" class="mb-4 text-xs sm:text-sm leading-relaxed text-slate-600 font-medium">
-          アースホッパーは、全国約50のスキー場と提携し、リフト券をLINEで手軽に購入・発券できるサービスです。ZONE FWT対象施設に限らず全国の提携ゲレンデで使えます。
+    <div class="mx-auto flex max-w-xl items-center justify-between gap-2 sm:max-w-none">
+      <div class="min-w-0 flex-1">
+        <p class="m-0 text-xs font-black tracking-tight text-slate-900 truncate leading-tight">
+          ZONE FWT リフト券
         </p>
+        <p class="mt-0.5 mb-0 text-[11px] text-slate-600 font-medium truncate leading-tight">
+          毎回20%還元・初回500円OFF
+        </p>
+      </div>
 
-        <!-- 特典・コード領域：コンパクトに整理してスマホでの縦幅を圧縮 -->
-        <div class="mb-5 border border-slate-200 bg-slate-50 p-3.5 sm:p-4">
-          <div class="flex items-baseline justify-between gap-2 pb-3 border-b border-slate-200">
-            <div>
-              <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-slate-500 uppercase">
-                Welcome Benefit
-              </span>
-              <span class="mt-0.5 block text-2xl sm:text-3xl font-black tracking-tight text-slate-900 leading-none">
-                500<span class="ml-1 text-sm sm:text-base font-bold">マイル進呈</span>
-              </span>
-            </div>
-            <span class="text-[11px] sm:text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5">
-              リフト券500円割引相当
-            </span>
-          </div>
-
-          <div class="pt-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <span class="block font-mono text-[10px] font-bold tracking-[0.16em] text-slate-500 uppercase">
-                  Benefit Code
-                </span>
-                <span class="font-mono text-xl sm:text-2xl font-black tracking-[0.1em] text-slate-900">
-                  ZONEFWT
-                </span>
-              </div>
-              <button
-                type="button"
-                class="shrink-0 border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors"
-                data-copy-code
-              >コードをコピー</button>
-            </div>
-            <p class="mt-1.5 mb-0 text-[11px] leading-normal text-slate-500" data-copy-status aria-live="polite">
-              LINE友だち追加後、マイページで特典コードを入力してください。
-            </p>
-          </div>
-        </div>
-
+      <div class="flex items-center gap-1 shrink-0">
         <a
           href="https://lin.ee/OFZOGy2"
           target="_blank"
           rel="noopener noreferrer"
-          data-eh-line-link="modal"
-          class="inline-flex w-full items-center justify-center gap-2 bg-red-600 px-4 py-3.5 text-sm font-black text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+          data-eh-line-link="sticky"
+          class="inline-flex items-center justify-center gap-1.5 bg-[#06C755] hover:bg-[#05b34c] px-3 py-2 text-xs font-bold text-white whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-1 rounded-sm"
         >
-          LINE公式アカウントを友だち追加
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10"/>
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.094 1.006 4.002 2.656 5.424-.175 1.385-.745 2.752-1.456 3.68-.222.29-.017.716.345.673 1.842-.22 3.748-.915 4.976-1.577 1.113.26 2.283.4 3.479.4 5.523 0 10-3.582 10-8s-4.477-8-10-8Z" />
           </svg>
+          <span>LINEで購入</span>
         </a>
+        <button
+          type="button"
+          data-eh-sticky-close
+          aria-label="案内を閉じる"
+          class="inline-flex h-8 w-8 items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded shrink-0"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
       </div>
-    </section>
-  </div>
-
-  <!-- Sticky CTA（PC・スマホ共通：1要素でレスポンシブ制御し二重表示を防止） -->
-  <div
-    class="fixed inset-x-0 bottom-0 z-[80] border-t border-slate-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.12)] backdrop-blur transition-opacity duration-200 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[min(22rem,calc(100vw-3rem))] sm:border sm:pb-3 sm:shadow-2xl"
-    data-eh-sticky
-    role="region"
-    aria-label="アースホッパー500マイル特典"
-  >
-    <div class="mx-auto flex max-w-xl items-center gap-3 sm:max-w-none">
-      <div class="min-w-0 flex-1">
-        <p class="m-0 text-xs font-black text-slate-900">
-          500マイル特典<span class="hidden sm:inline">を獲得</span>
-        </p>
-        <p class="mt-0.5 sm:mt-1 mb-0 text-[10px] text-slate-500">コード：ZONEFWT</p>
-      </div>
-      <a
-        href="https://lin.ee/OFZOGy2"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-eh-line-link="sticky"
-        class="shrink-0 bg-red-600 px-4 py-3 text-xs font-black text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:px-3"
-      >アースホッパーLINE公式 ↗</a>
     </div>
   </div>
 
   <script>
-    const modal = document.querySelector('[data-eh-modal]');
-    const dialog = modal?.querySelector('[data-eh-dialog]');
-    const stickyCta = document.querySelector('[data-eh-sticky]');
-    const trigger = document.querySelector('[data-zone-modal-trigger]');
-    const sessionKey = 'zoneFwtBenefitModalSeen';
-    const lineClickKey = 'zoneFwtBenefitLineClicked';
+    const inlineCard = document.querySelector<HTMLElement>('[data-eh-inline-card]');
+    const stickyCta = document.querySelector<HTMLElement>('[data-eh-sticky]');
+    const stickyCloseBtn = document.querySelector<HTMLButtonElement>('[data-eh-sticky-close]');
+    const footerEl = document.querySelector<HTMLElement>('footer');
 
-    const track = (eventName, params = {}) => {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: eventName, ...params });
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', eventName, params);
-      }
-    };
+    const DISMISSED_KEY = 'zoneFwtEhDismissed';
+    const CLICKED_KEY = 'zoneFwtBenefitLineClicked';
 
-    // スティッキーフッターの表示・非表示を一元管理（モーダル表示中またはLINEクリック済みの場合は隠す）
-    const syncStickyVisibility = () => {
-      const isModalOpen = modal && !modal.classList.contains('hidden');
-      const isLineClicked = sessionStorage.getItem(lineClickKey) === '1';
-      const shouldHide = isModalOpen || isLineClicked;
+    let isInlineIntersecting = false;
+    let hasPassedInlineCard = false;
+    let isFooterIntersecting = false;
+    let hasTrackedInlineView = false;
+    let isStickyCurrentlyVisible = false;
 
-      if (stickyCta) {
-        stickyCta.classList.toggle('!hidden', shouldHide);
-      }
-    };
-
-    const openModal = () => {
-      if (!modal || !dialog || sessionStorage.getItem(sessionKey)) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.dataset.zoneModalOpen = 'true';
-      document.body.style.overflow = 'hidden';
-      syncStickyVisibility();
-      dialog.focus();
-      track('eh_modal_view');
-    };
-
-    const closeModal = () => {
-      if (!modal || modal.classList.contains('hidden')) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      delete document.body.dataset.zoneModalOpen;
-      sessionStorage.setItem(sessionKey, '1');
-      syncStickyVisibility();
-      track('eh_modal_close');
-    };
-
-    // 初期表示時の状態同期（同一セッション内で既にLINEクリック済みの場合は最初から隠す）
-    syncStickyVisibility();
-
-    if (modal && trigger && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          openModal();
-        }
-      }, { root: null, threshold: 0.1 });
-      observer.observe(trigger);
-    } else if (modal && trigger) {
-      // Fallback for older browsers: trigger when the third course sentinel is reached.
-      const checkTrigger = () => {
-        if (trigger.getBoundingClientRect().top < window.innerHeight) {
-          window.removeEventListener('scroll', checkTrigger);
-          openModal();
-        }
+    const track = (eventName: string, params: Record<string, unknown> = {}) => {
+      const w = window as typeof window & {
+        dataLayer?: Record<string, unknown>[];
+        gtag?: (...args: unknown[]) => void;
       };
-      window.addEventListener('scroll', checkTrigger, { passive: true });
-      checkTrigger();
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: eventName, ...params });
+      if (typeof w.gtag === 'function') {
+        w.gtag('event', eventName, params);
+      }
+    };
+
+    const isSuppressedInSession = () => {
+      try {
+        return (
+          sessionStorage.getItem(DISMISSED_KEY) === '1' ||
+          sessionStorage.getItem(CLICKED_KEY) === '1'
+        );
+      } catch {
+        return false;
+      }
+    };
+
+    const setSessionFlag = (key: string) => {
+      try {
+        sessionStorage.setItem(key, '1');
+      } catch {
+        // プライベートブラウジング等の制限環境を許容
+      }
+    };
+
+    const updateStickyVisibility = () => {
+      if (!stickyCta) return;
+
+      const shouldShow =
+        !isSuppressedInSession() &&
+        !isInlineIntersecting &&
+        hasPassedInlineCard &&
+        !isFooterIntersecting;
+
+      if (shouldShow === isStickyCurrentlyVisible) return;
+
+      isStickyCurrentlyVisible = shouldShow;
+      stickyCta.classList.toggle('hidden', !shouldShow);
+
+      if (shouldShow) {
+        track('eh_sticky_view');
+      }
+    };
+
+    if (inlineCard && 'IntersectionObserver' in window) {
+      const inlineObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInlineIntersecting = entry.isIntersecting;
+
+            if (entry.isIntersecting) {
+              hasPassedInlineCard = false;
+              if (!hasTrackedInlineView) {
+                hasTrackedInlineView = true;
+                track('eh_inline_view');
+              }
+            } else {
+              // 案内カードがビューポート上端より上へ抜けたら「通過済み」、下側なら「未到達（上へ戻った）」
+              hasPassedInlineCard = entry.boundingClientRect.bottom <= 0;
+            }
+          });
+          updateStickyVisibility();
+        },
+        { root: null, threshold: 0 }
+      );
+      inlineObserver.observe(inlineCard);
+    } else if (inlineCard) {
+      // IntersectionObserver 非対応ブラウザ向けフォールバック
+      const checkPosition = () => {
+        const rect = inlineCard.getBoundingClientRect();
+        isInlineIntersecting = rect.top < window.innerHeight && rect.bottom > 0;
+        hasPassedInlineCard = rect.bottom <= 0;
+        if (isInlineIntersecting && !hasTrackedInlineView) {
+          hasTrackedInlineView = true;
+          track('eh_inline_view');
+        }
+        updateStickyVisibility();
+      };
+      window.addEventListener('scroll', checkPosition, { passive: true });
+      checkPosition();
     }
 
-    modal?.querySelectorAll('[data-eh-close]').forEach((button) => {
-      button.addEventListener('click', () => closeModal());
+    // ページ最下部のフッター領域が画面内に入った際は固定CTAを退避し、フッターのリンク操作を妨げない
+    if (footerEl && 'IntersectionObserver' in window) {
+      const footerObserver = new IntersectionObserver(
+        (entries) => {
+          isFooterIntersecting = entries.some((entry) => entry.isIntersecting);
+          updateStickyVisibility();
+        },
+        { root: null, threshold: 0 }
+      );
+      footerObserver.observe(footerEl);
+    }
+
+    // 固定CTAの閉じるボタン
+    stickyCloseBtn?.addEventListener('click', () => {
+      setSessionFlag(DISMISSED_KEY);
+      updateStickyVisibility();
+      track('eh_sticky_close');
     });
 
-    modal?.addEventListener('click', (event) => {
-      if (event.target === modal) closeModal();
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeModal();
-    });
-
-    document.querySelectorAll('[data-eh-line-link]').forEach((link) => {
+    // インライン案内 / 一覧末尾 / 固定CTA のLINE遷移クリック
+    document.querySelectorAll<HTMLAnchorElement>('[data-eh-line-link]').forEach((link) => {
       link.addEventListener('click', () => {
         const source = link.getAttribute('data-eh-line-link') || 'unknown';
-        track(source === 'modal' ? 'eh_line_click' : 'eh_sticky_click', { source });
-        sessionStorage.setItem(lineClickKey, '1');
-        if (source === 'modal') {
-          closeModal();
-        } else {
-          syncStickyVisibility();
-        }
+        const eventName =
+          source === 'inline'
+            ? 'eh_inline_click'
+            : source === 'bottom'
+              ? 'eh_bottom_click'
+              : 'eh_sticky_click';
+        track(eventName, { source, destination: 'line_oa' });
+        setSessionFlag(CLICKED_KEY);
+        updateStickyVisibility();
       });
     });
 
-    const copyButton = document.querySelector('[data-copy-code]');
-    copyButton?.addEventListener('click', async () => {
-      const status = document.querySelector('[data-copy-status]');
-      try {
-        await navigator.clipboard.writeText('ZONEFWT');
-        if (status) status.textContent = '特典コードをコピーしました。マイページで入力してください。';
-      } catch (error) {
-        if (status) status.textContent = '特典コード：ZONEFWT';
-      }
+    // 施設別リフト券リンクのクリック
+    document.querySelectorAll<HTMLAnchorElement>('[data-eh-facility-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const facilityId = link.getAttribute('data-eh-facility-link') || 'unknown';
+        track('eh_facility_click', {
+          facility_id: facilityId,
+          destination: 'earth_hopper_facility',
+        });
+        setSessionFlag(CLICKED_KEY);
+        updateStickyVisibility();
+      });
     });
   </script>
 </Layout>
