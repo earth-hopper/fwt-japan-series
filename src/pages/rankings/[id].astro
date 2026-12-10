@@ -46,34 +46,34 @@ const resultsData = rawResults as ResultsDataset;
 const years = Object.keys(resultsData).sort((a, b) => Number(b) - Number(a));
 
 const seasonVisuals: Record<string, { kv: string; tagline: string }> = {
-  '2026': { kv: '/img/kv/2026.webp', tagline: 'THE NEXT FRONTIER OF JAPANESE FREERIDE' },
-  '2025': { kv: '/img/kv/2025.webp', tagline: 'UNLEASH THE LINE IN DEEP POWDER' },
-  '2024': { kv: '/img/kv/2024.webp', tagline: 'BEYOND THE BOUNDARIES' },
-  '2023': { kv: '/img/kv/2023.webp', tagline: 'RETURN TO THE WILD' },
-  '2022': { kv: '/img/kv/2022.webp', tagline: 'CARVE YOUR OWN DESTINY' },
-  '2021': { kv: '/img/kv/2021.webp', tagline: 'PURE FREERIDE SPIRIT' },
-  '2020': { kv: '/img/kv/2020.webp', tagline: 'JAPAN POWDER EXPEDITION' },
-  '2019': { kv: '/img/kv/2019.webp', tagline: 'EXPANDING THE TOUR' },
-  '2018': { kv: '/img/kv/2018.webp', tagline: 'NEW PEAKS, NEW CHALLENGES' },
-  '2017': { kv: '/img/kv/2017.webp', tagline: 'THE BEGINNING OF FWT JAPAN' },
+  '2026': { kv: '/img/rankings/2026.webp', tagline: 'THE NEXT FRONTIER OF JAPANESE FREERIDE' },
+  '2025': { kv: '/img/rankings/2025.webp', tagline: 'UNLEASH THE LINE IN DEEP POWDER' },
+  '2024': { kv: '/img/rankings/2024.webp', tagline: 'BEYOND THE BOUNDARIES' },
+  '2023': { kv: '/img/rankings/2023.webp', tagline: 'RETURN TO THE WILD' },
+  '2022': { kv: '/img/rankings/2022.webp', tagline: 'CARVE YOUR OWN DESTINY' },
+  '2021': { kv: '/img/rankings/2021.webp', tagline: 'PURE FREERIDE SPIRIT' },
+  '2020': { kv: '/img/rankings/2020.webp', tagline: 'JAPAN POWDER EXPEDITION' },
+  '2019': { kv: '/img/rankings/2019.webp', tagline: 'EXPANDING THE TOUR' },
+  '2018': { kv: '/img/rankings/2018.webp', tagline: 'NEW PEAKS, NEW CHALLENGES' },
+  '2017': { kv: '/img/rankings/2017.webp', tagline: 'THE BEGINNING OF FWT JAPAN' },
 };
 
-// カード用メタ情報（index.astro 承継）
-const seasonMeta: Record<string, { kv: string; title: string; summary: string }> = {
-  '2026': { kv: '/img/kv/2026.webp', title: '2026 SEASON', summary: '白馬4*をはじめ、湯沢中里・ロッテアライなど全4戦の白熱したリザルトを収録。' },
-  '2025': { kv: '/img/kv/2025.webp', title: '2025 SEASON', summary: '国内外のトップライダーが集結した2025年FWT JAPAN SERIES全4大会の公式順位表。' },
-  '2024': { kv: '/img/kv/2024.webp', title: '2024 SEASON', summary: '湯沢中里2*、アライ3*、舞子1*、白馬4*の全4戦のディビジョン別リザルト。' },
-  '2023': { kv: '/img/kv/2023.webp', title: '2023 SEASON', summary: '舞子1*、アライ3*、白馬4*の3会場で開催された2023シーズンの公式記録。' },
-  '2022': { kv: '/img/kv/2022.webp', title: '2022 SEASON', summary: '安比高原1*、白馬3*、アライ3*、舞子1*の全4戦の大会別ランキング。' },
-  '2021': { kv: '/img/kv/2021.webp', title: '2021 SEASON', summary: '白馬4*、舞子1*、アライ2*の3大会で争われた2021シーズンの公式リザルト。' },
-  '2020': { kv: '/img/kv/2020.webp', title: '2020 SEASON', summary: 'キロロ・白馬・舞子・安比高原の計5大会が開催された2020シーズンの記録。' },
-  '2019': { kv: '/img/kv/2019.webp', title: '2019 SEASON', summary: '白馬3*、舞子1*、キロロ2*の3会場で展開されたツアー全戦の順位表。' },
-  '2018': { kv: '/img/kv/2018.webp', title: '2018 SEASON', summary: 'ロッテアライリゾートで開催されたArai Freeride Qualifier 2*の公式リザルト。' },
-  '2017': { kv: '/img/kv/2017.webp', title: '2017 SEASON', summary: 'FWT JAPAN初開催となるFreeride Hakuba 2*および4*の歴史的リザルト。' }
+// カード用メタ情報（index.astro 統一）
+const seasonMeta: Record<string, { kv: string; title: string }> = {
+  '2026': { kv: '/img/rankings/2026.webp', title: '2026 SEASON' },
+  '2025': { kv: '/img/rankings/2025.webp', title: '2025 SEASON' },
+  '2024': { kv: '/img/rankings/2024.webp', title: '2024 SEASON' },
+  '2023': { kv: '/img/rankings/2023.webp', title: '2023 SEASON' },
+  '2022': { kv: '/img/rankings/2022.webp', title: '2022 SEASON' },
+  '2021': { kv: '/img/rankings/2021.webp', title: '2021 SEASON' },
+  '2020': { kv: '/img/rankings/2020.webp', title: '2020 SEASON' },
+  '2019': { kv: '/img/rankings/2019.webp', title: '2019 SEASON' },
+  '2018': { kv: '/img/rankings/2018.webp', title: '2018 SEASON' },
+  '2017': { kv: '/img/rankings/2017.webp', title: '2017 SEASON' }
 };
 
 const currentVisual = seasonVisuals[year] || {
-  kv: `/img/kv/${year}.webp`,
+  kv: `/img/rankings/${year}.webp`,
   tagline: 'FWT JAPAN SERIES OFFICIAL RESULTS',
 };
 
@@ -355,7 +355,7 @@ const schema = [
         </>
       )}
 
-      <!-- 年度別キービジュアルリスト（index.astroからのコピー） -->
+      <!-- 年度別キービジュアルリスト（index.astro統一・額装スタイル） -->
       <section aria-labelledby="season-archive-heading" class="pt-8 md:pt-12 border-t border-slate-200">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-slate-900 pb-4 mb-10 md:mb-12 gap-2">
           <div>
@@ -371,13 +371,12 @@ const schema = [
           </p>
         </div>
 
-        <ul id="season-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 md:gap-y-20 list-none p-0 m-0">
+        <ul id="season-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-16 list-none p-0 m-0">
           {years.map((y) => {
             const yEvents = resultsData[y]?.events || [];
             const meta = seasonMeta[y] || {
-              kv: `/img/kv/${y}.webp`,
+              kv: `/img/rankings/${y}.webp`,
               title: `${y} SEASON`,
-              summary: `${y}年に開催されたFWT JAPAN SERIES各大会の公式リザルト。`
             };
 
             return (
@@ -387,27 +386,39 @@ const schema = [
                     href={`/rankings/${y}/`}
                     class="group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4"
                   >
-                    {/* キービジュアル写真 */}
-                    <figure class="relative aspect-[16/10] overflow-hidden bg-slate-900 mb-5 m-0">
+                    {/* キービジュアル（統一枠 aspect-[4/5] ＋ ブラー背景 ＋ 全面表示） */}
+                    <figure class="relative aspect-[4/5] overflow-hidden bg-slate-950 mb-5 m-0 flex items-center justify-center p-5 sm:p-6 border border-slate-200/80">
+                      {/* 背景：同画像のブラー＋ダークトーン */}
+                      <img
+                        src={meta.kv}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-45 brightness-75 pointer-events-none transition-transform duration-700 ease-out group-hover:scale-150"
+                      />
+                      {/* 微細なグラデーションで視認性を安定化 */}
+                      <div class="absolute inset-0 bg-slate-950/25 pointer-events-none" aria-hidden="true"></div>
+
+                      {/* 前景：トリミングなしのキービジュアル本体 */}
                       <img
                         src={meta.kv}
                         alt={`FWT JAPAN SERIES ${y} キービジュアル`}
                         loading="lazy"
                         decoding="async"
-                        width="640"
-                        height="400"
-                        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
+
                       {/* 年度バッジ */}
-                      <div class="absolute top-3 left-3 bg-slate-900 group-hover:bg-red-600 transition-colors duration-300 text-white font-mono text-[10px] font-bold px-2.5 py-1 tracking-widest uppercase">
+                      <div class="absolute top-3 left-3 z-20 bg-slate-950/90 group-hover:bg-red-600 transition-colors duration-300 text-white font-mono text-[10px] font-bold px-2.5 py-1 tracking-widest uppercase">
                         SEASON {y}
                       </div>
                     </figure>
 
                     {/* 大会数・メタ情報 */}
                     <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
-                      <span class="font-mono text-xs text-slate-400 font-bold tracking-widest uppercase">
-                        {yEvents.length} {yEvents.length === 1 ? 'EVENT' : 'EVENTS'} HELD
+                      <span class="text-xs text-slate-500 font-bold tracking-wider">
+                        {yEvents.length}大会開催
                       </span>
                       <svg
                         class="w-4 h-4 text-slate-300 group-hover:text-red-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
@@ -425,14 +436,9 @@ const schema = [
                     </div>
 
                     {/* シーズンタイトル */}
-                    <h3 class="font-extreme text-lg sm:text-xl font-black text-slate-900 uppercase group-hover:text-red-600 transition-colors leading-snug line-clamp-2 mb-2.5 m-0">
+                    <h3 class="font-extreme text-lg sm:text-xl font-black text-slate-900 uppercase group-hover:text-red-600 transition-colors leading-snug m-0">
                       {meta.title}
                     </h3>
-
-                    {/* シーズン概要 */}
-                    <p class="text-slate-500 text-xs sm:text-sm leading-relaxed line-clamp-3 font-medium m-0 mt-auto">
-                      {meta.summary}
-                    </p>
                   </a>
                 </article>
               </li>

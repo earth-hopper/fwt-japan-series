@@ -33,45 +33,45 @@ const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const years = Object.keys(resultsData).sort((a, b) => Number(b) - Number(a));
 
 // 各年度のキービジュアル＆メタ情報
-const seasonMeta: Record<string, { kv: string; title: string; summary: string }> = {
+const seasonMeta: Record<string, { kv: string; title: string }> = {
   '2026': {
-    kv: '/img/kv/2026.webp',
+    kv: '/img/rankings/2026.webp',
     title: '2026 SEASON'
   },
   '2025': {
-    kv: '/img/kv/2025.webp',
+    kv: '/img/rankings/2025.webp',
     title: '2025 SEASON'
   },
   '2024': {
-    kv: '/img/kv/2024.webp',
+    kv: '/img/rankings/2024.webp',
     title: '2024 SEASON'
   },
   '2023': {
-    kv: '/img/kv/2023.webp',
+    kv: '/img/rankings/2023.webp',
     title: '2023 SEASON'
   },
   '2022': {
-    kv: '/img/kv/2022.webp',
+    kv: '/img/rankings/2022.webp',
     title: '2022 SEASON'
   },
   '2021': {
-    kv: '/img/kv/2021.webp',
+    kv: '/img/rankings/2021.webp',
     title: '2021 SEASON'
   },
   '2020': {
-    kv: '/img/kv/2020.webp',
+    kv: '/img/rankings/2020.webp',
     title: '2020 SEASON'
   },
   '2019': {
-    kv: '/img/kv/2019.webp',
+    kv: '/img/rankings/2019.webp',
     title: '2019 SEASON'
   },
   '2018': {
-    kv: '/img/kv/2018.webp',
+    kv: '/img/rankings/2018.webp',
     title: '2018 SEASON'
   },
   '2017': {
-    kv: '/img/kv/2017.webp',
+    kv: '/img/rankings/2017.webp',
     title: '2017 SEASON'
   }
 };
@@ -127,7 +127,7 @@ const schema = [
         RANKINGS
       </h1>
       <p class="mt-3 text-sm sm:text-base md:text-lg font-bold text-slate-200 tracking-wider">
-        FWT JAPAN SERIES 公式ランキング・歴代大会リザルト
+        公式ランキング・歴代大会リザルト
       </p>
     </div>
   </header>
@@ -192,7 +192,7 @@ const schema = [
         </a>
       </section>
 
-      <!-- 2. 年度別キービジュアルリスト（ソリッドな3カラムエディトリアルグリッド） -->
+      <!-- 2. 年度別キービジュアルリスト（額装スタイル＋3カラムグリッド） -->
       <section aria-labelledby="season-archive-heading">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-slate-900 pb-4 mb-10 md:mb-12 gap-2">
           <div>
@@ -208,13 +208,12 @@ const schema = [
           </p>
         </div>
 
-        <ul id="season-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 md:gap-y-20 list-none p-0 m-0">
+        <ul id="season-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-16 list-none p-0 m-0">
           {years.map((year) => {
             const events = resultsData[year]?.events || [];
             const meta = seasonMeta[year] || {
-              kv: `/img/kv/${year}.webp`,
+              kv: `/img/rankings/${year}.webp`,
               title: `${year} SEASON`,
-              summary: `${year}年に開催されたFWT JAPAN SERIES各大会の公式リザルト。`
             };
 
             return (
@@ -224,27 +223,39 @@ const schema = [
                     href={`/rankings/${year}/`}
                     class="group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-4"
                   >
-                    {/* キービジュアル写真 */}
-                    <figure class="relative aspect-[16/10] overflow-hidden bg-slate-900 mb-5 m-0">
+                    {/* キービジュアル（統一枠 aspect-[4/5] ＋ ブラー背景 ＋ 全面表示） */}
+                    <figure class="relative aspect-[4/5] overflow-hidden bg-slate-950 mb-5 m-0 flex items-center justify-center p-5 sm:p-6 border border-slate-200/80">
+                      {/* 背景：同画像のブラー＋ダークトーン */}
+                      <img
+                        src={meta.kv}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-45 brightness-75 pointer-events-none transition-transform duration-700 ease-out group-hover:scale-150"
+                      />
+                      {/* 微細なグラデーションで視認性を安定化 */}
+                      <div class="absolute inset-0 bg-slate-950/25 pointer-events-none" aria-hidden="true"></div>
+
+                      {/* 前景：トリミングなしのキービジュアル本体 */}
                       <img
                         src={meta.kv}
                         alt={`FWT JAPAN SERIES ${year} キービジュアル`}
                         loading="lazy"
                         decoding="async"
-                        width="640"
-                        height="400"
-                        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
+
                       {/* 年度バッジ */}
-                      <div class="absolute top-3 left-3 bg-slate-900 group-hover:bg-red-600 transition-colors duration-300 text-white font-mono text-[10px] font-bold px-2.5 py-1 tracking-widest uppercase">
+                      <div class="absolute top-3 left-3 z-20 bg-slate-950/90 group-hover:bg-red-600 transition-colors duration-300 text-white font-mono text-[10px] font-bold px-2.5 py-1 tracking-widest uppercase">
                         SEASON {year}
                       </div>
                     </figure>
 
                     {/* 大会数・メタ情報 */}
                     <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
-                      <span class="font-mono text-xs text-slate-400 font-bold tracking-widest uppercase">
-                        {events.length} {events.length === 1 ? 'EVENT' : 'EVENTS'} HELD
+                      <span class="text-xs text-slate-500 font-bold tracking-wider">
+                        {events.length}大会開催
                       </span>
                       <svg
                         class="w-4 h-4 text-slate-300 group-hover:text-red-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
@@ -262,14 +273,9 @@ const schema = [
                     </div>
 
                     {/* シーズンタイトル */}
-                    <h3 class="font-extreme text-lg sm:text-xl font-black text-slate-900 uppercase group-hover:text-red-600 transition-colors leading-snug line-clamp-2 mb-2.5 m-0">
+                    <h3 class="font-extreme text-lg sm:text-xl font-black text-slate-900 uppercase group-hover:text-red-600 transition-colors leading-snug m-0">
                       {meta.title}
                     </h3>
-
-                    {/* シーズン概要 */}
-                    <p class="text-slate-500 text-xs sm:text-sm leading-relaxed line-clamp-3 font-medium m-0 mt-auto">
-                      {meta.summary}
-                    </p>
                   </a>
                 </article>
               </li>
