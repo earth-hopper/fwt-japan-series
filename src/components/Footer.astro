@@ -5,7 +5,7 @@ interface PartnerItem {
   name: string;
   href: string;
   logo: string;
-  heightClass: string;
+  boxClass: string;
 }
 
 interface PartnerGroup {
@@ -16,68 +16,90 @@ interface PartnerGroup {
 
 const partnerGroups: PartnerGroup[] = [
   {
+    // 基準（100%）
     tier: 'Title Partner',
-    containerClass: 'flex items-center justify-center gap-8 md:gap-12',
+    containerClass: 'flex items-center justify-center',
     partners: [
       {
         name: 'TOYO TIRES',
         href: 'https://www.toyotires.co.jp/',
         logo: '/img/logo/toyo.webp',
-        heightClass: 'h-20 md:h-24',
+        boxClass: 'w-72 sm:w-80 md:w-96 h-14 sm:h-16 md:h-20',
       },
     ],
   },
   {
-    tier: 'Main Sponsors',
-    containerClass: 'flex flex-wrap md:flex-nowrap items-center justify-center gap-8 md:gap-16',
+    // 約50%の視覚サイズ
+    tier: 'Main Partners',
+    containerClass: 'flex flex-wrap md:flex-nowrap items-center justify-center gap-10 md:gap-16',
     partners: [
       {
         name: 'MAMMUT',
         href: 'https://www.mammut.jp/',
         logo: '/img/logo/mammut.webp',
-        heightClass: 'h-10 md:h-12',
+        boxClass: 'w-48 sm:w-52 md:w-60 h-11 sm:h-12 md:h-14',
       },
       {
         name: 'Earthhopper',
         href: 'https://www.hopper.earth/',
         logo: '/img/logo/eh.webp',
-        heightClass: 'h-10 md:h-12',
+        boxClass: 'w-28 sm:w-32 md:w-36 h-14 sm:h-16 md:h-20',
       },
     ],
   },
   {
-    tier: 'Destination Partners',
-    containerClass: 'flex flex-wrap md:flex-nowrap items-center justify-center gap-6 md:gap-12',
+    // 約50%の視覚サイズ
+    tier: 'Official Partner',
+    containerClass: 'flex items-center justify-center',
     partners: [
       {
-        name: 'Hakuba Valley',
+        name: 'Vibram',
+        href: 'https://www.vibram.com/',
+        logo: '/img/logo/vibram.webp',
+        boxClass: 'w-32 sm:w-36 md:w-40 h-14 sm:h-16 md:h-20',
+      },
+    ],
+  },
+  {
+    // 約50%の視覚サイズ（Main / Official と同等の存在感に調整）
+    tier: 'Resort Partners',
+    containerClass: 'flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14 md:gap-y-8 max-w-5xl mx-auto',
+    partners: [
+      {
+        name: 'HAKUBA VALLEY',
         href: 'https://www.hakubavalley.com/',
         logo: '/img/logo/hakuba.webp',
-        heightClass: 'h-9 md:h-11',
+        boxClass: 'w-48 sm:w-52 md:w-60 h-9 sm:h-10 md:h-11',
+      },
+      {
+        name: '白馬八方尾根スキー場',
+        href: 'https://www.happo-one.jp/',
+        logo: '/img/logo/happo.webp',
+        boxClass: 'w-40 sm:w-44 md:w-52 h-12 sm:h-14 md:h-16',
+      },
+      {
+        name: 'ムイカスノーリゾート',
+        href: 'https://www.muikamachi.com/ski/lift.php',
+        logo: '/img/logo/muica.webp',
+        boxClass: 'w-28 sm:w-32 md:w-36 h-14 sm:h-16 md:h-20',
       },
       {
         name: '湯沢中里スノーリゾート',
         href: 'https://www.yuzawa-nakazato.com/winter/',
         logo: '/img/logo/nakazato.webp',
-        heightClass: 'h-9 md:h-11',
+        boxClass: 'w-32 sm:w-36 md:w-40 h-14 sm:h-16 md:h-20',
       },
       {
-        name: 'アライマウンテンリゾート',
+        name: 'ARAI MOUNTAIN RESORT',
         href: 'https://www.lottehotel.com/arai-resort/ja/snow-season',
         logo: '/img/logo/arai.webp',
-        heightClass: 'h-9 md:h-11',
+        boxClass: 'w-48 sm:w-52 md:w-60 h-9 sm:h-10 md:h-11',
       },
-    ],
-  },
-  {
-    tier: 'Special Supporter',
-    containerClass: 'flex items-center justify-center gap-8 md:gap-12',
-    partners: [
       {
-        name: 'YETI',
-        href: 'https://yeti.co.jp/',
-        logo: '/img/logo/yeti.webp',
-        heightClass: 'h-10 md:h-12',
+        name: 'ニセコ東急 グラン・ヒラフ',
+        href: 'https://www.grand-hirafu.jp/',
+        logo: '/img/logo/niseko.webp',
+        boxClass: 'w-32 sm:w-36 md:w-40 h-16 sm:h-18 md:h-20',
       },
     ],
   },
@@ -106,7 +128,7 @@ const tickerText = 'FWT JAPAN SERIES // FREERIDE WORLD TOUR // DROP IN // JUST S
   <div class="max-w-5xl mx-auto px-6 md:px-12">
     <div class="text-center mb-10 md:mb-12">
       <h2 id="partners-heading" class="font-extreme text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-wider">
-        2026 PARTNERS
+        2027 PARTNERS
       </h2>
     </div>
 
@@ -126,16 +148,18 @@ const tickerText = 'FWT JAPAN SERIES // FREERIDE WORLD TOUR // DROP IN // JUST S
                 href={partner.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block px-4 py-2 hover:opacity-80 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"
+                class="flex items-center justify-center px-2 py-1 hover:opacity-80 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded"
                 aria-label={`${partner.name}（新規タブで開く）`}
               >
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={partner.logo}
-                  alt={partner.name}
-                  class={`${partner.heightClass} w-auto object-contain`}
-                />
+                <div class={`relative overflow-hidden flex items-center justify-center ${partner.boxClass}`}>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={partner.logo}
+                    alt={partner.name}
+                    class="w-full h-auto max-w-none shrink-0"
+                  />
+                </div>
               </a>
             ))}
           </div>
