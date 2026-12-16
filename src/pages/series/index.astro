@@ -28,6 +28,7 @@ interface EventItem {
   imagePath: string;
 }
 
+const lineUrl = 'https://lin.ee/qotrjsu3';
 const pageTitle = "大会日程";
 const pageDescription = "FWT JAPAN SERIESの年間ツアースケジュール一覧。白馬をはじめとする各開催地の大会日程、エントリー期間、競技種目（スキー・スノーボード）、会場アクセス、当日のタイムスケジュール情報を掲載しています。";
 const ogImage = "/img/series/hero.webp";
@@ -184,35 +185,6 @@ const schema = [...sportsEventsSchema, breadcrumbSchema];
     </div>
   </nav>
 
-  <!-- エントリー開始告知バー（インラインスタイルを排しアクセシブルに再設計） -->
-  <aside aria-label="エントリー受付開始のお知らせ" class="relative w-full bg-red-600 text-white overflow-hidden z-20 border-b border-red-700 shadow-md">
-    <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" aria-hidden="true"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 py-3.5 md:py-4 relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
-      <div class="relative flex items-center justify-center w-10 h-10 shrink-0">
-        <div class="absolute inset-0 bg-white rounded-full animate-ping opacity-60 duration-1000" aria-hidden="true"></div>
-        <div class="relative z-10 flex items-center justify-center w-8 h-8 bg-white text-red-600 rounded-full shadow-sm">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
-          </svg>
-        </div>
-      </div>
-      <div>
-        <div class="font-mono text-[10px] tracking-[0.2em] font-bold mb-1 opacity-90 flex items-center gap-2 uppercase">
-          <span class="w-1.5 h-1.5 bg-white inline-block animate-pulse rounded-full" aria-hidden="true"></span>
-          2027 FWT Japan Series <span class="hidden md:inline">// Registration Info</span>
-        </div>
-        <div class="flex flex-col md:flex-row md:items-end gap-1.5 md:gap-5">
-          <h2 class="text-lg sm:text-xl md:text-2xl font-black tracking-wide leading-none drop-shadow-sm m-0">
-            エントリー受付開始
-          </h2>
-          <p class="text-xs sm:text-sm md:text-base font-bold tracking-wide text-white m-0">
-            2026年11月1日 日本時間20:00 <span class="text-xs font-normal opacity-90 md:ml-1">（スイス時間12:00）</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  </aside>
-
   <!-- イベントリスト本体 -->
   <main class="relative bg-white pt-12 md:pt-16 pb-24 md:pb-32 overflow-hidden border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-16">
@@ -255,8 +227,9 @@ const schema = [...sportsEventsSchema, breadcrumbSchema];
       </section>
 
       <!-- カテゴリーごとに展開（QUALIFIER / JUNIOR） -->
-      {seriesCategories.map((category) => (
-        <section aria-labelledby={`heading-${category.title.toLowerCase().replace(/\s+/g, '-')}`} class="mb-20 md:mb-28">
+      {seriesCategories.map((category, index) => (
+        <Fragment>
+        <section id={category === seriesCategories[0] ? 'qualifier' : 'junior'} aria-labelledby={`heading-${category.title.toLowerCase().replace(/\s+/g, '-')}`} class="mb-16 scroll-mt-24">
           <div class="flex items-end justify-between border-b-2 border-slate-900 pb-4 mb-6">
             <div>
               <span class="font-mono text-[10px] sm:text-xs font-bold text-red-600 tracking-[0.25em] uppercase block mb-1">
@@ -334,9 +307,150 @@ const schema = [...sportsEventsSchema, breadcrumbSchema];
             ))}
           </ul>
         </section>
+        {index === 0 && (
+          <section id="earthhopper" data-eh="benefit" aria-labelledby="eh-title" class="mb-16 border-t-4 border-red-600 bg-slate-950 text-white">
+            <div class="eh-layout">
+              <div class="eh-info">
+                <div class="flex flex-wrap items-center gap-3 mb-5">
+                  <div class="eh-logo">
+                    <span>EARTH HOPPER</span>
+                    <img src="/img/logo/eh_original.webp" alt="アースホッパー" loading="lazy" />
+                  </div>
+                  <span class="font-mono text-[10px] tracking-widest">MAIN PARTNER</span>
+                </div>
+                <h2 id="eh-title" class="font-black tracking-tight">リフト券をLINEで。<br/>買うたびに20%還元。</h2>
+                <p class="mt-4 text-sm sm:text-base leading-relaxed">アースホッパーは、全国約50のスキー場で使える<br class="hidden lg:block"/>リフト1日券の購入サービスです。</p>
+              <div class="mt-6 pt-5 border-t border-white/30">
+                <div class="grid grid-cols-2 divide-x divide-slate-600 text-center">
+                  <div>
+                    <p class="text-sm font-bold">初回から使える</p>
+                    <p class="my-2 font-black"><span class="text-4xl sm:text-5xl tracking-tight">500</span> 円分</p>
+                    <p class="text-xs text-slate-200">LINE認証で自動付与</p>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold">購入のたびに</p>
+                    <p class="my-2 font-black"><span class="text-4xl sm:text-5xl tracking-tight">20</span> %</p>
+                    <p class="text-xs text-slate-200">マイル還元</p>
+                  </div>
+                </div>
+                <p class="mt-5 text-center text-sm font-bold">年会費無料　／　専用アプリ不要</p>
+              </div>
+              </div>
+              <div class="bg-white p-4 sm:p-6 text-slate-950 shadow-lg">
+                <h3 class="text-sm font-bold">大人1日券が6,000円の場合</h3>
+                <dl class="mt-4 text-sm">
+                  <div class="flex justify-between items-center"><dt>当日窓口価格</dt><dd>6,000円</dd></div>
+                  <div class="mt-2 flex justify-between items-center"><dt>初回特典を利用</dt><dd class="font-bold text-red-600">−500円</dd></div>
+                  <div class="my-3 border-t border-dashed border-slate-300 pt-3 flex flex-wrap justify-between items-center font-black"><dt>今回のお支払い</dt><dd><span class="text-3xl tracking-tight">5,500</span> 円</dd></div>
+                  <div class="bg-red-50 p-3 flex flex-wrap justify-between items-center gap-1 font-bold text-red-700"><dt>次回使えるマイル</dt><dd>＋<span class="text-xl">1,100</span>円分</dd></div>
+                </dl>
+                <p class="mt-3 text-xs leading-5 text-slate-600">貯まったマイルは、別の提携スキー場でも1マイル＝1円で使えます。</p>
+                <a href={lineUrl} data-action="line" class="mt-5 block text-center bg-red-600 hover:bg-red-700 text-white py-4 px-2 text-sm sm:text-base font-bold">LINEで対象スキー場を見る ↗</a>
+                <p class="text-center text-xs mt-3 text-slate-600">初めての方はLINE認証で500マイルを受け取れます。</p>
+              </div>
+            </div>
+            <details class="border-t border-slate-700 mx-5 sm:mx-8 lg:mx-12 text-sm">
+              <summary class="cursor-pointer py-5 font-bold" data-action="guide">購入・発券の流れと利用条件</summary>
+              <ol class="list-decimal pl-5 space-y-2 leading-6">
+                <li>公式LINEを友だち追加し、「リフト券を探す」からLINE認証をすると、初回特典の500マイルが自動で付与されます。</li>
+                <li>購入は滑る当日のみ。スキー場を選び、使うマイルと支払額を確認して決済。</li>
+                <li>購入済みチケットを開き、案内に沿って自動発券機または窓口で発券。</li>
+              </ol>
+              <p class="py-5 text-xs leading-5 text-slate-300">同一施設は1日1枚、毎年10月1日〜翌9月30日に2回まで。小学生以下の子供券は大人券と同時に2枚まで購入できます。大会参加者のリフト券は各大会の案内をご確認ください。</p>
+            </details>
+          </section>
+        )}
+        </Fragment>
       ))}
-      
     </div>
   </main>
   <script src="https://agents.dante-ai.com/embed.js" data-agent-id="b80a93f6-0e00-4ca5-b2c7-9f843ecf2a0e" data-widget-key="wk_zJpiKZE_voL32S72G3rzhjdSIRaptCZ5" crossorigin="anonymous" async></script>
+  <script>
+    function initPartner() {
+      document.querySelectorAll<HTMLImageElement>('.eh-logo img').forEach(img => {
+        const show = () => img.classList.toggle('loaded', img.naturalWidth > 0);
+        if (img.complete) show();
+        else img.addEventListener('load', show, { once: true });
+      });
+      const analytics = (action: string, placement: string) => {
+        const w = window as Window & { gtag?: (...args: unknown[]) => void };
+        w.gtag?.('event', 'eh_' + action, { placement, campaign: 'series2027' });
+      };
+      document.querySelectorAll<HTMLElement>('[data-eh]:not([data-bound])').forEach(section => {
+        section.dataset.bound = '1';
+        const slot = section.dataset.eh || '';
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              analytics('view', slot);
+              observer.disconnect();
+            }
+          }, { threshold: 0.2 });
+          observer.observe(section);
+          document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+        }
+        section.querySelectorAll<HTMLElement>('[data-action]').forEach(el => {
+          el.addEventListener('click', () => {
+            analytics(el.dataset.action || 'click', slot);
+          });
+        });
+      });
+    }
+    initPartner();
+    document.addEventListener('astro:page-load', initPartner);
+  </script>
+  <style>
+    #earthhopper {
+      background-color:#080e19;
+      background-image:
+        linear-gradient(90deg,rgba(3,9,20,.89),rgba(3,9,20,.72) 40%,rgba(3,9,20,.24) 57%,rgba(3,9,20,.48)),
+        linear-gradient(0deg,rgba(3,9,20,.88),transparent 44%),
+        url('/img/zone/hero.webp');
+      background-size:cover;
+      background-position:54% 40%;
+    }
+    .eh-layout {
+      display:grid;
+      grid-template-columns:46% 40%;
+      justify-content:space-between;
+      align-items:center;
+      padding:clamp(24px,3.5vw,48px);
+    }
+    .eh-info {text-shadow:0 2px 6px #03091480}
+    .eh-logo {
+  position: relative;
+  color: white;
+  font: bold italic 15px/52px Arial, sans-serif;
+  text-shadow: none;
+  text-align: center;
+  width: 154px;
+}
+
+.eh-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.eh-logo img.loaded {
+  opacity: 1;
+}
+
+.eh-logo:has(img.loaded) span {
+  visibility: hidden;
+}
+    #eh-title {font-size:clamp(24px,3vw,39px);line-height:1.3}
+    @media(max-width:1023px) {
+      #earthhopper {
+        background-image:linear-gradient(105deg,rgba(3,9,20,.8),rgba(3,9,20,.55)),
+          linear-gradient(0deg,rgba(3,9,20,.82),transparent 72%),url('/img/zone/hero.webp');
+        background-position:51% center;
+      }
+      .eh-layout {grid-template-columns:100%;gap:24px;padding:24px 5%;max-width:620px;margin:auto}
+      #eh-title {font-size:clamp(19px,6.5vw,36px)}
+    }
+  </style>
 </Layout>

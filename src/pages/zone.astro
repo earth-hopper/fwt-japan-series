@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 const pageTitle = "体験しよう (ZONE FWT)";
 const pageDescription = "フリーライドスキー・スノーボードの魅力を体感できる、FWT JAPAN公認のフリーライド向けコース「ZONE FWT」を紹介しています。全国のスキー場にある自然地形コース一覧。";
+const lineUrl = "https://lin.ee/OFZOGy2";
 const ogImage = "/img/zone/hero.webp";
 
 const siteUrl = Astro.site?.toString() ?? "https://freerideworldtour.jp";
@@ -385,50 +386,56 @@ const schema = [
         </header>
 
         <!-- リフト券導線（冒頭） -->
-        <aside
-          aria-labelledby="eh-inline-heading"
-          data-eh-inline-card
-          class="bg-slate-50 border border-slate-200 p-4 sm:px-6 sm:py-5 mb-9 md:mb-12"
-        >
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
-            <div class="min-w-0">
-              <div class="mb-2">
-                <img
-                  src="/img/logo/eh.webp"
-                  alt="アースホッパー（Earth Hopper）"
-                  class="h-5 sm:h-6 w-auto max-w-[130px] object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
+        <aside id="earthhopper" data-eh-inline-card aria-labelledby="eh-title" class="mb-16 border-t-4 border-red-600 bg-slate-950 text-white">
+            <div class="eh-layout">
+              <div class="eh-info">
+                <div class="flex flex-wrap items-center gap-3 mb-5">
+                  <span class="eh-logo" role="img" aria-label="アースホッパー">EARTH HOPPER</span>
+                  <span class="font-mono text-[10px] tracking-widest">MAIN PARTNER</span>
+                </div>
+                <h2 id="eh-title" class="font-black tracking-tight">ZONE FWTを滑るなら、<br/>リフト券はLINEで。</h2>
+                <p class="mt-4 text-sm sm:text-base leading-relaxed">アースホッパーなら、ZONE FWTのあるすべてのスキー場でリフト1日券を購入できます。</p>
+              <div class="mt-6 pt-5 border-t border-white/30">
+                <div class="grid grid-cols-2 divide-x divide-slate-600 text-center">
+                  <div>
+                    <p class="text-sm font-bold">初回から使える</p>
+                    <p class="my-2 font-black"><span class="text-4xl sm:text-5xl tracking-tight">500</span> 円分</p>
+                    <p class="text-xs text-slate-200">LINE認証で自動付与</p>
+                  </div>
+                  <div>
+                    <p class="text-sm font-bold">購入のたびに</p>
+                    <p class="my-2 font-black"><span class="text-4xl sm:text-5xl tracking-tight">20</span> %</p>
+                    <p class="text-xs text-slate-200">マイル還元</p>
+                  </div>
+                </div>
+                <p class="mt-5 text-center text-sm font-bold">年会費無料　／　専用アプリ不要</p>
               </div>
-
-              <h3 id="eh-inline-heading" class="text-[15px] sm:text-lg font-black text-slate-900 tracking-tight m-0 leading-snug">
-                ZONE FWTのリフト券、LINEでスマートに。
-              </h3>
-
-              <p class="mt-1 mb-0 text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed">
-                登録不要・毎回<span class="font-bold text-slate-900">20%還元</span>・初回<span class="font-bold text-slate-900">500円OFF</span>
-              </p>
+              </div>
+              <div class="bg-white p-4 sm:p-6 text-slate-950 shadow-lg">
+                <h3 class="text-sm font-bold">大人1日券が6,000円の場合</h3>
+                <dl class="mt-4 text-sm">
+                  <div class="flex justify-between items-center"><dt>当日窓口価格</dt><dd>6,000円</dd></div>
+                  <div class="mt-2 flex justify-between items-center"><dt>初回特典を利用</dt><dd class="font-bold text-red-600">−500円</dd></div>
+                  <div class="my-3 border-t border-dashed border-slate-300 pt-3 flex flex-wrap justify-between items-center font-black"><dt>今回のお支払い</dt><dd><span class="text-3xl tracking-tight">5,500</span> 円</dd></div>
+                  <div class="bg-red-50 p-3 flex flex-wrap justify-between items-center gap-1 font-bold text-red-700"><dt>次回使えるマイル</dt><dd>＋<span class="text-xl">1,100</span>円分</dd></div>
+                </dl>
+                <p class="mt-3 text-xs leading-5 text-slate-600">決済額の20%が貯まり、全国約50の提携スキー場で1マイル＝1円として使えます。</p>
+                <a href={lineUrl} data-eh-line-link="inline" target="_blank" rel="noopener noreferrer" class="mt-5 block text-center bg-red-600 hover:bg-red-700 text-white py-4 px-2 text-sm sm:text-base font-bold">LINEで対象スキー場を見る ↗</a>
+                <p class="text-center text-xs mt-3 text-slate-600">LINE認証で初回500マイル。購入は滑る当日のみ。</p>
+              </div>
             </div>
+            <details class="border-t border-slate-700 mx-5 sm:mx-8 lg:mx-12 text-sm">
+              <summary class="cursor-pointer py-5 font-bold" data-action="guide">購入・発券の流れと利用条件</summary>
+              <ol class="list-decimal pl-5 space-y-2 leading-6">
+                <li>公式LINEを友だち追加し、「リフト券を探す」からLINE認証をすると、初回特典の500マイルが自動で付与されます。</li>
+                <li>購入は滑る当日のみ。スキー場を選び、使うマイルと支払額を確認して決済。</li>
+                <li>購入済みチケットを開き、案内に沿って自動発券機または窓口で発券。</li>
+              </ol>
+              <p class="py-5 text-xs leading-5 text-slate-300">同一施設は1日1枚、毎年10月1日〜翌9月30日に2回まで。小学生以下の子供券は大人券と同時に2枚まで購入できます。</p>
+            </details>
+          </aside>
 
-            <div class="shrink-0">
-              <a
-                href="https://lin.ee/OFZOGy2"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-eh-line-link="inline"
-                class="inline-flex w-full md:w-auto items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b34c] px-5 py-3 md:py-2.5 text-xs sm:text-sm font-bold text-white tracking-wide shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-2 rounded-sm"
-              >
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.094 1.006 4.002 2.656 5.424-.175 1.385-.745 2.752-1.456 3.68-.222.29-.017.716.345.673 1.842-.22 3.748-.915 4.976-1.577 1.113.26 2.283.4 3.479.4 5.523 0 10-3.582 10-8s-4.477-8-10-8Z" />
-                </svg>
-                <span>LINEでZONEへDrop In</span>
-              </a>
-            </div>
-          </div>
-        </aside>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 lg:gap-x-8 gap-y-14 lg:gap-y-20 mb-14 md:mb-20">
+        <div id="zone-courses" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 lg:gap-x-8 gap-y-14 lg:gap-y-20 mb-14 md:mb-20">
           {courses.map((c) => (
             <article id={c.id} class="group flex flex-col min-w-0">
               <figure class="relative aspect-[16/10] overflow-hidden mb-5 bg-slate-100 m-0">
@@ -499,46 +506,13 @@ const schema = [
         </div>
 
         <!-- リフト券導線（一覧末尾） -->
-        <aside
-          aria-labelledby="eh-bottom-heading"
-          class="bg-slate-50 border border-slate-200 p-4 sm:px-6 sm:py-5 mb-8 md:mb-12"
-        >
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
-            <div class="min-w-0">
-              <div class="mb-2">
-                <img
-                  src="/img/logo/eh.webp"
-                  alt="アースホッパー（Earth Hopper）"
-                  class="h-5 sm:h-6 w-auto max-w-[130px] object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <h3 id="eh-bottom-heading" class="text-[15px] sm:text-lg font-black text-slate-900 tracking-tight m-0 leading-snug">
-                ZONE FWTのリフト券、LINEでスマートに。
-              </h3>
-
-              <p class="mt-1 mb-0 text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed">
-                登録不要・毎回<span class="font-bold text-slate-900">20%還元</span>・初回<span class="font-bold text-slate-900">500円OFF</span>
-              </p>
-            </div>
-
-            <div class="shrink-0">
-              <a
-                href="https://lin.ee/OFZOGy2"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-eh-line-link="bottom"
-                class="inline-flex w-full md:w-auto items-center justify-center gap-2 bg-[#06C755] hover:bg-[#05b34c] px-5 py-3 md:py-2.5 text-xs sm:text-sm font-bold text-white tracking-wide shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-2 rounded-sm"
-              >
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.094 1.006 4.002 2.656 5.424-.175 1.385-.745 2.752-1.456 3.68-.222.29-.017.716.345.673 1.842-.22 3.748-.915 4.976-1.577 1.113.26 2.283.4 3.479.4 5.523 0 10-3.582 10-8s-4.477-8-10-8Z" />
-                </svg>
-                <span>LINEでZONEへDrop In</span>
-              </a>
-            </div>
+        <aside data-eh-bottom class="mb-10 border-l-4 border-red-600 bg-slate-100 p-5 sm:p-8 flex flex-wrap gap-5 items-center justify-between">
+          <div>
+            <h3 class="text-lg font-black text-slate-950">行きたいコースが決まったら、アースホッパーで。</h3>
+            <p class="text-sm mt-2 text-slate-700">初回から使える500円分のマイルをLINE認証で受け取れます。</p>
           </div>
+          <a href={lineUrl} target="_blank" rel="noopener noreferrer" data-eh-line-link="bottom"
+             class="w-full sm:w-auto text-center bg-red-600 hover:bg-red-700 text-white px-5 py-4 font-bold text-sm">LINEでリフト券を見る ↗</a>
         </aside>
 
         <section aria-label="注意事項" class="bg-slate-50 border border-slate-200 p-6 sm:p-8 md:p-10 mb-6 md:mb-10">
@@ -569,25 +543,25 @@ const schema = [
     <div class="mx-auto flex max-w-xl items-center justify-between gap-2 sm:max-w-none">
       <div class="min-w-0 flex-1">
         <p class="m-0 text-xs font-black tracking-tight text-slate-900 truncate leading-tight">
-          ZONE FWT リフト券
+          アースホッパー
         </p>
         <p class="mt-0.5 mb-0 text-[11px] text-slate-600 font-medium truncate leading-tight">
-          毎回20%還元・初回500円OFF
+          初回500円分・毎回20%還元
         </p>
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
         <a
-          href="https://lin.ee/OFZOGy2"
+          href={lineUrl}
           target="_blank"
           rel="noopener noreferrer"
           data-eh-line-link="sticky"
-          class="inline-flex items-center justify-center gap-1.5 bg-[#06C755] hover:bg-[#05b34c] px-3 py-2 text-xs font-bold text-white whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-1 rounded-sm"
+          class="inline-flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 px-3 py-2 text-xs font-bold text-white whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06C755] focus-visible:ring-offset-1 rounded-sm"
         >
           <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 3c-5.523 0-10 3.582-10 8 0 2.094 1.006 4.002 2.656 5.424-.175 1.385-.745 2.752-1.456 3.68-.222.29-.017.716.345.673 1.842-.22 3.748-.915 4.976-1.577 1.113.26 2.283.4 3.479.4 5.523 0 10-3.582 10-8s-4.477-8-10-8Z" />
           </svg>
-          <span>LINEで購入</span>
+          <span>LINEで見る</span>
         </a>
         <button
           type="button"
@@ -604,6 +578,11 @@ const schema = [
   </div>
 
   <script>
+    const logo = document.querySelector('.eh-logo');
+    const asset = new Image();
+    asset.onload = () => logo?.classList.add('ready');
+    asset.src = '/img/logo/eh_original.webp';
+
     const inlineCard = document.querySelector<HTMLElement>('[data-eh-inline-card]');
     const stickyCta = document.querySelector<HTMLElement>('[data-eh-sticky]');
     const stickyCloseBtn = document.querySelector<HTMLButtonElement>('[data-eh-sticky-close]');
@@ -614,7 +593,7 @@ const schema = [
 
     let isInlineIntersecting = false;
     let hasPassedInlineCard = false;
-    let isFooterIntersecting = false;
+    let isPastCourses = false;
     let hasTrackedInlineView = false;
     let isStickyCurrentlyVisible = false;
 
@@ -656,7 +635,7 @@ const schema = [
         !isSuppressedInSession() &&
         !isInlineIntersecting &&
         hasPassedInlineCard &&
-        !isFooterIntersecting;
+        !isPastCourses;
 
       if (shouldShow === isStickyCurrentlyVisible) return;
 
@@ -706,17 +685,15 @@ const schema = [
       checkPosition();
     }
 
-    // ページ最下部のフッター領域が画面内に入った際は固定CTAを退避し、フッターのリンク操作を妨げない
-    if (footerEl && 'IntersectionObserver' in window) {
-      const footerObserver = new IntersectionObserver(
-        (entries) => {
-          isFooterIntersecting = entries.some((entry) => entry.isIntersecting);
-          updateStickyVisibility();
-        },
-        { root: null, threshold: 0 }
-      );
-      footerObserver.observe(footerEl);
-    }
+    // 一覧末尾の案内やフッターには固定ボタンを重ねない
+    const bottomCard = document.querySelector('[data-eh-bottom]');
+    const checkBottom = () => {
+      isPastCourses = [bottomCard, footerEl].some(el => el && el.getBoundingClientRect().top <= window.innerHeight);
+      updateStickyVisibility();
+    };
+    window.addEventListener('scroll', checkBottom, { passive: true });
+    window.addEventListener('resize', checkBottom);
+    checkBottom();
 
     // 固定CTAの閉じるボタン
     stickyCloseBtn?.addEventListener('click', () => {
@@ -754,4 +731,35 @@ const schema = [
       });
     });
   </script>
+  <style>
+    #earthhopper {
+      background-color:#080e19;
+      background-image:
+        linear-gradient(90deg,rgba(3,9,20,.89),rgba(3,9,20,.72) 40%,rgba(3,9,20,.24) 57%,rgba(3,9,20,.48)),
+        linear-gradient(0deg,rgba(3,9,20,.88),transparent 44%),
+        url('/img/zone/hero.webp');
+      background-size:cover;
+      background-position:54% 40%;
+    }
+    .eh-layout {
+      display:grid;
+      grid-template-columns:46% 40%;
+      justify-content:space-between;
+      align-items:center;
+      padding:clamp(24px,3.5vw,48px);
+    }
+    .eh-info {text-shadow:0 2px 6px #03091480}
+    .eh-logo {font:italic 900 17px/1.2 Arial,sans-serif;letter-spacing:-.04em}
+    .eh-logo.ready {width:112px;height:54px;background:url('/img/logo/eh_original.webp') left center/contain no-repeat;filter:brightness(0) invert(1);font-size:0}
+    #eh-title {font-size:clamp(24px,2.8vw,36px);line-height:1.3}
+    @media(max-width:1023px) {
+      #earthhopper {
+        background-image:linear-gradient(105deg,rgba(3,9,20,.8),rgba(3,9,20,.55)),
+          linear-gradient(0deg,rgba(3,9,20,.82),transparent 72%),url('/img/zone/hero.webp');
+        background-position:51% center;
+      }
+      .eh-layout {grid-template-columns:100%;gap:24px;padding:24px 5%;max-width:620px;margin:auto}
+      #eh-title {font-size:clamp(19px,6.2vw,36px)}
+    }
+  </style>
 </Layout>
